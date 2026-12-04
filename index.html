@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دستیار VPCDR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f6;
+      --text: #1b2430;
+      --muted: #5c6b7c;
+      --primary: #2563eb;
+      --primary-soft: rgba(37, 99, 235, 0.12);
+      --accent: #0ea5e9;
+      --border: #dce3ec;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --shadow: 0 6px 20px rgba(27, 36, 48, 0.06);
+    }
+
+    body[data-theme="sage"] {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-2: #e7efe9;
+      --text: #1c2b22;
+      --muted: #556b5e;
+      --primary: #2f7d57;
+      --primary-soft: rgba(47, 125, 87, 0.12);
+      --accent: #4c9a74;
+      --border: #d2e0d7;
+    }
+
+    body[data-theme="sand"] {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-2: #f1ebe1;
+      --text: #2d251d;
+      --muted: #706253;
+      --primary: #a66a2e;
+      --primary-soft: rgba(166, 106, 46, 0.12);
+      --accent: #c48849;
+      --border: #e6dccb;
+    }
+
+    body[data-theme="lavender"] {
+      --bg: #f7f6fb;
+      --surface: #ffffff;
+      --surface-2: #ece9f6;
+      --text: #252036;
+      --muted: #635c7a;
+      --primary: #6d52c4;
+      --primary-soft: rgba(109, 82, 196, 0.12);
+      --accent: #8c74d8;
+      --border: #dcd6ee;
+    }
+
+    body[data-theme="rose"] {
+      --bg: #fcf6f8;
+      --surface: #ffffff;
+      --surface-2: #f6e7ec;
+      --text: #331e26;
+      --muted: #785763;
+      --primary: #b84a72;
+      --primary-soft: rgba(184, 74, 114, 0.12);
+      --accent: #d16b90;
+      --border: #edd4dd;
+    }
+
+    body[data-theme="mint"] {
+      --bg: #f3faf8;
+      --surface: #ffffff;
+      --surface-2: #e3f3ef;
+      --text: #182e2a;
+      --muted: #4f6e68;
+      --primary: #1d8a78;
+      --primary-soft: rgba(29, 138, 120, 0.12);
+      --accent: #38a895;
+      --border: #cce5df;
+    }
+
+    body[data-theme="apricot"] {
+      --bg: #fcf8f4;
+      --surface: #ffffff;
+      --surface-2: #f6ece2;
+      --text: #312318;
+      --muted: #755d49;
+      --primary: #c4682d;
+      --primary-soft: rgba(196, 104, 45, 0.12);
+      --accent: #dc854d;
+      --border: #ecd9c8;
+    }
+
+    body[data-theme="sky"] {
+      --bg: #f4f9fc;
+      --surface: #ffffff;
+      --surface-2: #e4f0f8;
+      --text: #1a2a38;
+      --muted: #526b80;
+      --primary: #1e78b8;
+      --primary-soft: rgba(30, 120, 184, 0.12);
+      --accent: #4296d1;
+      --border: #cfe1ee;
+    }
+
+    body[data-theme="olive"] {
+      --bg: #f7f8f2;
+      --surface: #ffffff;
+      --surface-2: #ecefe1;
+      --text: #272b1b;
+      --muted: #62694c;
+      --primary: #6b7d2b;
+      --primary-soft: rgba(107, 125, 43, 0.12);
+      --accent: #869943;
+      --border: #dbe0c8;
+    }
+
+    body[data-theme="slate"] {
+      --bg: #f5f7f9;
+      --surface: #ffffff;
+      --surface-2: #e6ebf0;
+      --text: #1f2933;
+      --muted: #52606d;
+      --primary: #3e5c76;
+      --primary-soft: rgba(62, 92, 118, 0.12);
+      --accent: #5c7d99;
+      --border: #d2dae2;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .poem-box {
+      background: var(--surface-2);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+
+    .poem-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .calendar-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .cal-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .cal-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .cal-value {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .due-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(217, 119, 6, 0.1);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .home-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .home-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .home-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .home-tile-icon {
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .home-tile-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 5px 9px;
+      font-size: 0.78rem;
+    }
+
+    .list-row {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .tool-icons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 14px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-icon-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .theme-chip {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 16px;
+      padding-bottom: 12px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+      }
+      #printArea {
+        position: absolute;
+        inset: 0;
+        background: #fff;
+        color: #000;
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- صفحه ورود -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-card">
+      <div style="text-align:center;">
+        <h1 style="margin:0; font-size:1.3rem;">خوش آمدید به دستیار VPCDR</h1>
+      </div>
+
+      <div class="poem-box">
+        <div id="poemText">در همه دیر مغان نیست چو من شیدایی / خرقه جایی گرو باده و دفتر جایی</div>
+        <div class="poem-meta">
+          <span id="poemPoet">حافظ — غزل ۷۵ (گنجور)</span>
+          <button type="button" class="btn btn-sm" onclick="loadGanjoorPoem()">شعر جدید</button>
+        </div>
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label for="loginUser">نام کاربری</label>
+          <input type="text" id="loginUser" value="VPCDR" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPass">رمز عبور</label>
+          <input type="password" id="loginPass" value="2114" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">ورود به برنامه</button>
+      </form>
+
+      <div style="text-align:center; font-size:0.8rem; color:var(--muted); margin-top:14px;">
+        تهیه شده توسط وحید گل دی پور
+      </div>
+    </div>
+  </div>
+
+  <!-- برنامه اصلی -->
+  <div id="appScreen" class="container hidden">
+    <div class="top-bar">
+      <h1 class="brand-title">دستیار VPCDR</h1>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <span id="licenseBadge" class="badge">نسخه فعال</span>
+        <button type="button" class="btn btn-sm" onclick="logoutApp()">خروج</button>
+      </div>
+    </div>
+
+    <!-- تقویم سه‌گانه زیر عنوان -->
+    <div class="calendar-strip">
+      <div class="cal-item">
+        <span class="cal-label">ساعت زنده</span>
+        <span id="liveClock" class="cal-value">00:00:00</span>
+      </div>
+      <div class="cal-item">
+        <span class="cal-label">تقویم شمسی (پیش‌فرض)</span>
+        <span id="jalaliDateStr" class="cal-value">-</span>
+      </div>
+      <div class="cal-item">
+        <span class="cal-label">تقویم میلادی</span>
+        <span id="gregorianDateStr" class="cal-value">-</span>
+      </div>
+      <div class="cal-item">
+        <span class="cal-label">تقویم قمری</span>
+        <span id="hijriDateStr" class="cal-value">-</span>
+      </div>
+    </div>
+
+    <!-- نوار جمع‌وجور رویدادهای سررسید شده -->
+    <div class="due-strip">
+      <span id="dueSummaryText">رویداد سررسید شده: ۰ مورد</span>
+      <button type="button" class="btn btn-sm" onclick="switchTab('archive')">مشاهده در آرشیو</button>
+    </div>
+
+    <!-- تب‌های ناوبری -->
+    <nav id="navTabs" class="tabs-bar" aria-label="تب‌های برنامه">
+      <button type="button" class="tab-btn active" data-tab="home" onclick="switchTab('home')">خانه</button>
+      <button type="button" class="tab-btn" data-tab="reminders" onclick="switchTab('reminders')">یادآوری</button>
+      <button type="button" class="tab-btn" data-tab="notes" onclick="switchTab('notes')">یادداشت</button>
+      <button type="button" class="tab-btn" data-tab="checks" onclick="switchTab('checks')">اقساط/چک</button>
+      <button type="button" class="tab-btn" data-tab="archive" onclick="switchTab('archive')">آرشیو</button>
+      <button type="button" class="tab-btn" data-tab="profile" onclick="switchTab('profile')">پروفایل</button>
+      <button type="button" class="tab-btn" data-tab="backup" onclick="switchTab('backup')">پشتیبان</button>
+      <button type="button" class="tab-btn" data-tab="tools" onclick="switchTab('tools')">ابزار</button>
+      <button type="button" class="tab-btn" data-tab="management" onclick="switchTab('management')">مدیریت</button>
+    </nav>
+
+    <!-- تب خانه -->
+    <section id="tab-home" class="tab-panel">
+      <div class="home-grid">
+        <div class="home-tile" onclick="switchTab('reminders')">
+          <div class="home-tile-icon">⏰</div>
+          <div class="home-tile-title">یادآوری</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('notes')">
+          <div class="home-tile-icon">📝</div>
+          <div class="home-tile-title">یادداشت</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('checks')">
+          <div class="home-tile-icon">🏦</div>
+          <div class="home-tile-title">اقساط/چک</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('archive')">
+          <div class="home-tile-icon">🗂️</div>
+          <div class="home-tile-title">آرشیو</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('profile')">
+          <div class="home-tile-icon">👤</div>
+          <div class="home-tile-title">پروفایل</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('backup')">
+          <div class="home-tile-icon">💾</div>
+          <div class="home-tile-title">پشتیبان</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('tools')">
+          <div class="home-tile-icon">🧰</div>
+          <div class="home-tile-title">ابزار</div>
+        </div>
+        <div class="home-tile" onclick="switchTab('management')">
+          <div class="home-tile-icon">⚙️</div>
+          <div class="home-tile-title">مدیریت</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب یادآوری -->
+    <section id="tab-reminders" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">ثبت / ویرایش یادآوری</h3>
+        <form onsubmit="saveReminder(event)">
+          <input type="hidden" id="remEditId" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label>عنوان</label>
+              <input type="text" id="remTitle" required placeholder="مثال: تولد یا قرار ملاقات" />
+            </div>
+            <div class="form-group">
+              <label>نوع تقویم</label>
+              <select id="remCalType">
+                <option value="jalali" selected>شمسی (پیش‌فرض)</option>
+                <option value="gregorian">میلادی</option>
+                <option value="hijri">قمری</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>تاریخ (YYYY/MM/DD)</label>
+              <input type="text" id="remDate" required placeholder="مثال: 1405/09/15" />
+            </div>
+            <div class="form-group">
+              <label>تکرار</label>
+              <select id="remRepeat">
+                <option value="هرگز">هرگز</option>
+                <option value="روزانه">روزانه</option>
+                <option value="هفتگی">هفتگی</option>
+                <option value="ماهانه">ماهانه</option>
+                <option value="سالانه">سالانه</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>یادآوری زودتر</label>
+              <select id="remAdvance">
+                <option value="0">در همان روز</option>
+                <option value="1">۱ روز قبل</option>
+                <option value="3">۳ روز قبل</option>
+                <option value="7">۷ روز قبل</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>سال مبدا (تولد / شروع - اختیاری)</label>
+              <input type="number" id="remBaseYear" placeholder="مثال: 1375" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>شرح</label>
+            <textarea id="remDesc" placeholder="توضیحات تکمیلی..."></textarea>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-bottom:10px;">
+            <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+              <input type="checkbox" id="remAlarm" checked style="width:auto;" /> آلارم فعال باشد
+            </label>
+            <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+              <input type="checkbox" id="remNotify" style="width:auto;" /> ارسال اعلان/پیام خارجی
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary">ذخیره یادآوری</button>
+          <button type="button" class="btn" onclick="resetReminderForm()">پاک کردن فرم</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">جستجو و فهرست یادآوری‌ها</h3>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="text" id="remSearchText" placeholder="جستجو در عنوان یا شرح..." oninput="renderReminders()" />
+          <input type="text" id="remSearchCode" placeholder="فیلتر کد یا تاریخ (مثال: Azar14050913)" oninput="renderReminders()" />
+        </div>
+        <div id="remindersList"></div>
+      </div>
+    </section>
+
+    <!-- تب یادداشت -->
+    <section id="tab-notes" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">ثبت / ویرایش یادداشت</h3>
+        <form onsubmit="saveNote(event)">
+          <input type="hidden" id="noteEditId" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label>عنوان یادداشت</label>
+              <input type="text" id="noteTitle" required />
+            </div>
+            <div class="form-group">
+              <label>تاریخ شمسی (YYYY/MM/DD)</label>
+              <input type="text" id="noteDate" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>متن یادداشت</label>
+            <textarea id="noteBody" required></textarea>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+            <label style="display:flex; align-items:center; gap:6px; margin:0; cursor:pointer;">
+              <input type="checkbox" id="noteAlarm" style="width:auto;" /> دارای آلارم
+            </label>
+            <input type="text" id="noteAlarmDate" placeholder="تاریخ آلارم (مثال: 1405/09/20)" style="max-width:220px;" />
+          </div>
+          <button type="submit" class="btn btn-primary">ذخیره یادداشت</button>
+          <button type="button" class="btn" onclick="resetNoteForm()">پاک کردن فرم</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">جستجو و فهرست یادداشت‌ها</h3>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="text" id="noteSearchText" placeholder="جستجو در عنوان یا متن..." oninput="renderNotes()" />
+          <input type="text" id="noteSearchCode" placeholder="فیلتر شماره یادداشت یا تاریخ..." oninput="renderNotes()" />
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+
+    <!-- تب اقساط و چک -->
+    <section id="tab-checks" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">ثبت / ویرایش قسط یا چک</h3>
+        <form onsubmit="saveCheck(event)">
+          <input type="hidden" id="chkEditId" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label>نوع</label>
+              <select id="chkType">
+                <option value="چک">چک</option>
+                <option value="قسط">قسط</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>بانک</label>
+              <select id="chkBank"></select>
+            </div>
+            <div class="form-group">
+              <label>مبلغ (تومان)</label>
+              <input type="number" id="chkAmount" required />
+            </div>
+            <div class="form-group">
+              <label>تاریخ سررسید شمسی (YYYY/MM/DD)</label>
+              <input type="text" id="chkDueDate" required placeholder="مثال: 1405/10/01" />
+            </div>
+            <div class="form-group">
+              <label>شماره چک / قسط</label>
+              <input type="text" id="chkNumber" placeholder="اختیاری" />
+            </div>
+            <div class="form-group">
+              <label>یادآوری زودتر</label>
+              <select id="chkAdvance">
+                <option value="0">در همان روز</option>
+                <option value="1">۱ روز قبل</option>
+                <option value="3" selected>۳ روز قبل</option>
+                <option value="7">۷ روز قبل</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>شرح</label>
+            <textarea id="chkDesc" placeholder="نام طرف حساب، بابت و توضیحات..."></textarea>
+          </div>
+          <label style="display:flex; align-items:center; gap:6px; margin-bottom:10px; cursor:pointer;">
+            <input type="checkbox" id="chkAlarm" checked style="width:auto;" /> آلارم فعال باشد
+          </label>
+          <button type="submit" class="btn btn-primary">ذخیره قسط/چک</button>
+          <button type="button" class="btn" onclick="resetCheckForm()">پاک کردن فرم</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">فهرست اقساط و چک‌ها</h3>
+          <span id="pendingChecksTotal" class="badge">مانده در انتظار: ۰ تومان</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <input type="text" id="chkSearchText" placeholder="جستجو در بانک، شماره یا شرح..." oninput="renderChecks()" />
+          <select id="chkStatusFilter" onchange="renderChecks()">
+            <option value="all">همه وضعیت‌ها</option>
+            <option value="pending">در انتظار</option>
+            <option value="paid">پاس‌شده / پرداخت‌شده</option>
+          </select>
+        </div>
+        <div id="checksList"></div>
+      </div>
+    </section>
+
+    <!-- تب آرشیو -->
+    <section id="tab-archive" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0; font-size:1.15rem;">آرشیو اطلاعات ثبت‌شده</h3>
+        <div class="form-group">
+          <label>جستجوی کلی در یادآوری، یادداشت و اقساط/چک</label>
+          <input type="text" id="archiveGlobalSearch" placeholder="عبارت، تاریخ یا کد را جستجو کنید..." oninput="renderArchive()" />
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn archive-cat-btn active" data-cat="all" onclick="setArchiveCategory('all')">همه موارد</button>
+          <button type="button" class="btn archive-cat-btn" data-cat="reminder" onclick="setArchiveCategory('reminder')" style="font-size:1.02rem;">یادآوری</button>
+          <button type="button" class="btn archive-cat-btn" data-cat="note" onclick="setArchiveCategory('note')" style="font-size:1.02rem;">یادداشت</button>
+          <button type="button" class="btn archive-cat-btn" data-cat="check" onclick="setArchiveCategory('check')" style="font-size:1.02rem;">اقساط/چک</button>
+        </div>
+        <div id="archiveList"></div>
+      </div>
+
+      <!-- تقویم ماهانه شمسی منتقل‌شده به آرشیو -->
+      <div class="card">
+        <h3 style="margin-top:0;">تقویم رویدادهای ماه شمسی</h3>
+        <div id="monthlyCalendarBox"></div>
+      </div>
+    </section>
+
+    <!-- تب پروفایل -->
+    <section id="tab-profile" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">پروفایل کاربر</h3>
+        <form onsubmit="saveProfile(event)">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>نام و نام خانوادگی</label>
+              <input type="text" id="profName" />
+            </div>
+            <div class="form-group">
+              <label>شماره تماس</label>
+              <input type="text" id="profPhone" />
+            </div>
+            <div class="form-group">
+              <label>ایمیل</label>
+              <input type="email" id="profEmail" />
+            </div>
+            <div class="form-group">
+              <label>عنوان / کسب‌وکار</label>
+              <input type="text" id="profRole" />
+            </div>
+            <div class="form-group">
+              <label>عکس پرسنلی</label>
+              <input type="file" id="profAvatarFile" accept="image/*" onchange="handleImageUpload('profAvatarFile', 'profAvatarData')" />
+              <input type="hidden" id="profAvatarData" />
+            </div>
+            <div class="form-group">
+              <label>لوگو</label>
+              <input type="file" id="profLogoFile" accept="image/*" onchange="handleImageUpload('profLogoFile', 'profLogoData')" />
+              <input type="hidden" id="profLogoData" />
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+            <img id="profAvatarPreview" src="" alt="" style="width:64px; height:64px; border-radius:50%; object-fit:cover; border:1px solid var(--border); display:none;" />
+            <img id="profLogoPreview" src="" alt="" style="height:64px; border-radius:10px; object-fit:contain; border:1px solid var(--border); display:none;" />
+          </div>
+          <button type="submit" class="btn btn-primary">ذخیره پروفایل</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- تب پشتیبان -->
+    <section id="tab-backup" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">پشتیبان‌گیری و همگام‌سازی</h3>
+        <p style="color:var(--muted); font-size:0.88rem;">
+          یادآور تهیه بکاپ دستی هر ۳ روز یک‌بار فعال است. با خروجی JSON می‌توانید اطلاعات را بین گوشی و کامپیوتر منتقل یا ادغام کنید.
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-primary" onclick="exportBackupJson()">دانلود فایل بکاپ JSON</button>
+          <button type="button" class="btn" onclick="triggerBackupImport()">انتخاب فایل بکاپ</button>
+          <button type="button" class="btn" onclick="markBackupDone()">ثبت بکاپ انجام‌شده امروز</button>
+          <input type="file" id="backupFileInput" accept="application/json" class="hidden" onchange="previewBackupFile(event)" />
+        </div>
+        <div id="backupPreviewBox" class="hidden" style="background:var(--surface-2); padding:12px; border-radius:12px; margin-bottom:12px;"></div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>شناسه / لینک همگام‌سازی ابری (Google Drive / OneDrive / Webhook)</label>
+            <input type="text" id="cloudSyncUrl" placeholder="اختیاری برای همگام‌سازی خودکار" onchange="saveSyncSettings()" />
+          </div>
+          <div class="form-group">
+            <label>وضعیت همگام‌سازی خودکار</label>
+            <select id="autoSyncMode" onchange="saveSyncSettings()">
+              <option value="local">ذخیره محلی + بکاپ دستی</option>
+              <option value="cloud">ارسال خودکار به آدرس همگام‌سازی</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب ابزار -->
+    <section id="tab-tools" class="tab-panel hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">انتخاب ابزار</h3>
+        <div class="tool-icons-grid">
+          <button type="button" class="tool-icon-btn active" data-tool="converter" onclick="selectTool('converter')">
+            <span style="font-size:1.5rem;">📅</span>
+            <span>مبدل تاریخ</span>
+          </button>
+          <button type="button" class="tool-icon-btn" data-tool="percent" onclick="selectTool('percent')">
+            <span style="font-size:1.5rem;">📊</span>
+            <span>محاسبه درصد</span>
+          </button>
+          <button type="button" class="tool-icon-btn" data-tool="discount" onclick="selectTool('discount')">
+            <span style="font-size:1.5rem;">🧾</span>
+            <span>تنزیل چک</span>
+          </button>
+          <button type="button" class="tool-icon-btn" data-tool="finance" onclick="selectTool('finance')">
+            <span style="font-size:1.5rem;">🧮</span>
+            <span>محاسبات مالی</span>
+          </button>
+        </div>
+
+        <!-- مبدل تاریخ -->
+        <div id="tool-converter" class="tool-panel">
+          <h4 style="margin-top:0;">مبدل تاریخ (شمسی / میلادی / قمری)</h4>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>مبدا تبدیل</label>
+              <select id="convSourceType">
+                <option value="jalali">شمسی</option>
+                <option value="gregorian">میلادی</option>
+                <option value="hijri">قمری</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>تاریخ (YYYY/MM/DD)</label>
+              <input type="text" id="convDateInput" placeholder="مثال: 1405/09/13" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runDateConversion()">تبدیل تاریخ</button>
+          <div id="convResult" style="margin-top:10px; font-weight:700;"></div>
+        </div>
+
+        <!-- محاسبه درصد -->
+        <div id="tool-percent" class="tool-panel hidden">
+          <h4 style="margin-top:0;">محاسبه کامل درصد</h4>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>مقدار پایه</label>
+              <input type="number" id="pctBase" value="1000000" />
+            </div>
+            <div class="form-group">
+              <label>درصد</label>
+              <input type="number" id="pctRate" value="15" />
+            </div>
+            <div class="form-group">
+              <label>مقدار جدید (برای محاسبه تغییر درصدی)</label>
+              <input type="number" id="pctNewVal" value="1150000" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runPercentCalc()">محاسبه</button>
+          <div id="pctResult" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- تنزیل چک -->
+        <div id="tool-discount" class="tool-panel hidden">
+          <h4 style="margin-top:0;">محاسبه تنزیل چک</h4>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>مبلغ اسمی چک (تومان)</label>
+              <input type="number" id="chkFaceVal" value="100000000" />
+            </div>
+            <div class="form-group">
+              <label>نرخ تنزیل سالانه (%)</label>
+              <input type="number" id="chkAnnualRate" value="24" />
+            </div>
+            <div class="form-group">
+              <label>تعداد روز تا سررسید</label>
+              <input type="number" id="chkDays" value="60" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runCheckDiscount()">محاسبه تنزیل</button>
+          <div id="chkDiscountResult" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- محاسبات مالی -->
+        <div id="tool-finance" class="tool-panel hidden">
+          <h4 style="margin-top:0;">محاسبه سود ساده، اقساط و جمع کل</h4>
+          <div class="grid-2">
+            <div class="form-group">
+              <label>اصل مبلغ (تومان)</label>
+              <input type="number" id="finPrincipal" value="50000000" />
+            </div>
+            <div class="form-group">
+              <label>نرخ ماهانه (%)</label>
+              <input type="number" id="finMonthlyRate" value="2" />
+            </div>
+            <div class="form-group">
+              <label>تعداد ماه / قسط</label>
+              <input type="number" id="finMonths" value="12" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" onclick="runFinanceCalc()">محاسبه اقساط</button>
+          <div id="finResult" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تب مدیریت -->
+    <section id="tab-management" class="tab-panel hidden">
+      <!-- ۱۰ پوسته نرم و ملایم -->
+      <div class="card">
+        <h3 style="margin-top:0;">انتخاب پوسته (۱۰ رنگ نرم و ملایم)</h3>
+        <div id="themeGrid" class="theme-grid"></div>
+      </div>
+
+      <!-- تغییر رمز ورود -->
+      <div class="card">
+        <h3 style="margin-top:0;">تغییر رمز ورود</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>رمز عبور جدید</label>
+            <input type="password" id="newPassInput" />
+          </div>
+          <div class="form-group">
+            <label>تکرار رمز عبور جدید</label>
+            <input type="password" id="confirmPassInput" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="changePassword()">ذخیره رمز جدید</button>
+        <button type="button" class="btn" onclick="resetDefaultPassword()">بازگشت به رمز پیش‌فرض (2114)</button>
+      </div>
+
+      <!-- مولد لایسنس فروشنده -->
+      <div class="card">
+        <h3 style="margin-top:0;">ایجاد لایسنس دستگاه (پنل فروشنده)</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>شناسه دستگاه کاربر</label>
+            <input type="text" id="licDeviceId" placeholder="مثال: DEV-98421" />
+          </div>
+          <div class="form-group">
+            <label>دوره زمانی</label>
+            <select id="licPeriod">
+              <option value="7">یک هفته (۷ روز)</option>
+              <option value="180">شش ماه (۱۸۰ روز)</option>
+              <option value="365">یک سال (۳۶۵ روز)</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="generateLicenseKey()">تولید سریال لایسنس</button>
+        <div id="licOutput" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- ارتباط با ما و ارسال پیام -->
+      <div class="card">
+        <h3 style="margin-top:0;">ارتباط با ما و ارسال پیام</h3>
+        <p style="margin:4px 0;"><strong>نام:</strong> وحید گل دی پور</p>
+        <p style="margin:4px 0;"><strong>ایمیل:</strong> v.goldypoor@gmail.com</p>
+        <p style="margin:4px 0;"><strong>تلفن:</strong> 09371226509</p>
+        <p style="margin:4px 0 12px;"><strong>آیدی تلگرام:</strong> @VGPCDR</p>
+        <div class="form-group">
+          <label>متن پیام به پشتیبانی / کانال ارتباطی</label>
+          <textarea id="supportMsgText" placeholder="پیام خود را بنویسید..."></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="sendSupportMessage('telegram')">ارسال در تلگرام</button>
+          <button type="button" class="btn" onclick="sendSupportMessage('email')">ارسال ایمیل</button>
+          <button type="button" class="btn" onclick="sendSupportMessage('sms')">ارسال پیامک</button>
+        </div>
+      </div>
+
+      <!-- راهنمای برنامه و انتشار در گیت‌هاب -->
+      <div class="card">
+        <h3 style="margin-top:0;">راهنمای استفاده و انتشار در گیت‌هاب</h3>
+        <ul style="padding-right:18px; margin:0; font-size:0.9rem;">
+          <li><strong>انتشار در GitHub Pages:</strong> فایل <code>index.html</code> را در مخزن گیت‌هاب قرار دهید و از بخش <em>Settings &gt; Pages</em> شاخه اصلی را فعال کنید.</li>
+          <li><strong>شماره‌گذاری خودکار:</strong> تمام یادآوری‌ها، یادداشت‌ها و اقساط/چک‌ها با الگوی چهار حرف اول ماه شمسی + سال، ماه و روز (مانند <code>Azar14050913</code>) کدگذاری می‌شوند.</li>
+          <li><strong>هشدار بکاپ ۳ روزه:</strong> هر ۳ روز یک‌بار پیام یادآوری پشتیبان‌گیری نمایش داده می‌شود که با زدن دکمه «باشه» بسته می‌شود.</li>
+          <li><strong>ارسال به پیام‌رسان‌های خارجی:</strong> از دکمه اشتراک‌گذاری سریع متن یا لینک مستقیم تلگرام، واتساپ، ایمیل و پیامک استفاده کنید؛ به دلیل محدودیت‌های امنیتی مرورگر و تلگرام، ارسال خودکار بدون تعامل کاربر نیازمند ربات رسمی تلگرام یا سرویس ایمیل/پیامک است.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer-note">دستیار VPCDR — تهیه شده توسط وحید گل دی پور</div>
+  </div>
+
+  <!-- هشدار ۳ روزه بکاپ -->
+  <div id="backupAlertModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:380px; text-align:center;">
+      <h3 style="margin-top:0;">یادآور بکاپ ایمن</h3>
+      <p>۳ روز از آخرین پشتیبان‌گیری شما گذشته است. لطفاً از اطلاعات خود بکاپ تهیه کنید.</p>
+      <button type="button" class="btn btn-primary" onclick="dismissBackupAlert()">باشه</button>
+    </div>
+  </div>
+
+  <!-- مودال مشاهده و خروجی -->
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 id="detailModalTitle" style="margin:0;">جزئیات مورد</h3>
+        <button type="button" class="btn btn-sm" onclick="closeDetailModal()">بستن</button>
+      </div>
+      <div id="detailModalBody"></div>
+      <div id="detailModalActions" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- ناحیه چاپ -->
+  <div id="printArea" class="hidden"></div>
+
+  <script>
+    const STORAGE_KEY = "vpcdr_assistant_v5";
+    const THEMES = [
+      { id: "default", name: "آبی ملایم", color: "#2563eb" },
+      { id: "sage", name: "سبز مریم‌گلی", color: "#2f7d57" },
+      { id: "sand", name: "شنی گرم", color: "#a66a2e" },
+      { id: "lavender", name: "اسطوخودوس", color: "#6d52c4" },
+      { id: "rose", name: "رز ملایم", color: "#b84a72" },
+      { id: "mint", name: "نعنایی", color: "#1d8a78" },
+      { id: "apricot", name: "زردآلویی", color: "#c4682d" },
+      { id: "sky", name: "آسمانی", color: "#1e78b8" },
+      { id: "olive", name: "زیتونی", color: "#6b7d2b" },
+      { id: "slate", name: "سنگ‌فرش", color: "#3e5c76" }
+    ];
+
+    const IRAN_BANKS = [
+      "ملی ایران", "ملت", "صادرات ایران", "تجارت", "سپه", "کشاورزی", "مسکن", "رفاه کارگران",
+      "پارسیان", "پاسارگاد", "سامان", "اقتصاد نوین", "دی", "سینا", "سرمایه", "شهر",
+      "گردشگری", "کارآفرین", "ایران زمین", "خاورمیانه", "توسعه تعاون", "صنعت و معدن",
+      "پست بانک ایران", "مهر ایران", "رسالت", "ملل", "توسعه صادرات ایران"
+    ];
+
+    const MONTH_CODES = {
+      1: "Farv", 2: "Ordi", 3: "Khor", 4: "Tir", 5: "Mord", 6: "Shahr",
+      7: "Mehr", 8: "Aban", 9: "Azar", 10: "Dey", 11: "Bahm", 12: "Esfa"
+    };
+
+    const FALLBACK_POEMS = [
+      { text: "در همه دیر مغان نیست چو من شیدایی / خرقه جایی گرو باده و دفتر جایی", poet: "حافظ (گنجور)" },
+      { text: "بنی آدم اعضای یکدیگرند / که در آفرینش ز یک گوهرند", poet: "سعدی (گنجور)" },
+      { text: "گوشم همه بر قول نی و ناله چنگ است / چشمم همه بر دوختن جام و ترنگ است", poet: "مولانا (گنجور)" },
+      { text: "چشمه را از سنگ گفتی؟ سنگ را از چشمه پرس / قصه ما را ز مستی، از لب پیمانه پرس", poet: "سهراب سپهری (گنجور)" }
+    ];
+
+    let currentDetailItem = null;
+    let currentArchiveCat = "all";
+
+    function defaultState() {
+      return {
+        auth: { username: "VPCDR", passHash: "", loggedIn: false },
+        theme: "default",
+        reminders: [],
+        notes: [],
+        checks: [],
+        profile: {
+          name: "وحید گل دی پور",
+          phone: "09371226509",
+          email: "v.goldypoor@gmail.com",
+          role: "دستیار VPCDR",
+          avatar: "",
+          logo: ""
+        },
+        backup: {
+          lastBackupAt: Date.now() - (4 * 24 * 60 * 60 * 1000),
+          cloudUrl: "",
+          autoSyncMode: "local"
+        },
+        pendingBackupImport: null
+      };
+    }
+
+    let state = defaultState();
+
+    async function sha256(str) {
+      const buf = new TextEncoder().encode(str);
+      const hashBuf = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function initState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          state = { ...defaultState(), ...parsed, auth: { ...defaultState().auth, ...(parsed.auth || {}) }, profile: { ...defaultState().profile, ...(parsed.profile || {}) }, backup: { ...defaultState().backup, ...(parsed.backup || {}) } };
+        } catch (e) {}
+      }
+      if (!state.auth.passHash) {
+        state.auth.passHash = await sha256("2114");
+        persistState();
+      }
+      applyTheme(state.theme);
+      populateBanks();
+      renderThemeGrid();
+      loadGanjoorPoem();
+      if (state.auth.loggedIn) {
+        showMainApp();
+      }
+    }
+
+    function persistState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (state.backup.autoSyncMode === "cloud" && state.backup.cloudUrl) {
+        fetch(state.backup.cloudUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ syncedAt: new Date().toISOString(), data: state })
+        }).catch(() => {});
+      }
+    }
+
+    async function loadGanjoorPoem() {
+      try {
+        const res = await fetch("https://api.ganjoor.net/api/ganjoor/poem/random", { signal: AbortSignal.timeout(2500) });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.plainText) {
+            const lines = data.plainText.split("
+").map(s => s.trim()).filter(Boolean);
+            if (lines.length >= 2) {
+              document.getElementById("poemText").textContent = `${lines[0]} / ${lines[1]}`;
+              document.getElementById("poemPoet").textContent = `${data.poet?.name || "شاعر"} — ${data.title || "گنجور"}`;
+              return;
+            }
+          }
+        }
+      } catch (e) {}
+      const pick = FALLBACK_POEMS[Math.floor(Math.random() * FALLBACK_POEMS.length)];
+      document.getElementById("poemText").textContent = pick.text;
+      document.getElementById("poemPoet").textContent = pick.poet;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById("loginUser").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const hash = await sha256(pass);
+      if (user.toLowerCase() === state.auth.username.toLowerCase() && hash === state.auth.passHash) {
+        state.auth.loggedIn = true;
+        persistState();
+        showMainApp();
+      } else {
+        alert("نام کاربری یا رمز عبور نادرست است.");
+      }
+    }
+
+    function logoutApp() {
+      state.auth.loggedIn = false;
+      persistState();
+      document.getElementById("appScreen").classList.add("hidden");
+      document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    function showMainApp() {
+      document.getElementById("loginScreen").classList.add("hidden");
+      document.getElementById("appScreen").classList.remove("hidden");
+      loadProfileForm();
+      loadBackupForm();
+      refreshAllViews();
+      checkThreeDayBackupAlert();
+    }
+
+    function applyTheme(themeId) {
+      state.theme = themeId || "default";
+      if (state.theme === "default") {
+        document.body.removeAttribute("data-theme");
+      } else {
+        document.body.setAttribute("data-theme", state.theme);
+      }
+      persistState();
+    }
+
+    function renderThemeGrid() {
+      const box = document.getElementById("themeGrid");
+      if (!box) return;
+      box.innerHTML = THEMES.map(t => `
+        <button type="button" class="theme-chip" onclick="applyTheme('${t.id}')">
+          <span class="theme-dot" style="background:${t.color}"></span>
+          <span>${t.name}</span>
+        </button>
+      `).join("");
+    }
+
+    function populateBanks() {
+      const sel = document.getElementById("chkBank");
+      if (!sel) return;
+      sel.innerHTML = IRAN_BANKS.map(b => `<option value="${b}">${b}</option>`).join("");
+    }
+
+    // تبدیل تاریخ شمسی <-> میلادی <-> قمری
+    function gregorianToJalali(gy, gm, gd) {
+      const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+      let jy = (gy <= 1600) ? 0 : 979;
+      gy -= (gy <= 1600) ? 621 : 1600;
+      const gy2 = (gm > 2) ? (gy + 1) : gy;
+      let days = (365 * gy) + (parseInt((gy2 + 3) / 4)) - (parseInt((gy2 + 99) / 100)) + (parseInt((gy2 + 399) / 400)) - 80 + gd + g_d_m[gm - 1];
+      jy += 33 * (parseInt(days / 12053));
+      days %= 12053;
+      jy += 4 * (parseInt(days / 1461));
+      days %= 1461;
+      jy += parseInt((days - 1) / 365);
+      if (days > 365) days = (days - 1) % 365;
+      let jm, jd;
+      if (days < 186) {
+        jm = 1 + parseInt(days / 31);
+        jd = 1 + (days % 31);
+      } else {
+        jm = 7 + parseInt((days - 186) / 30);
+        jd = 1 + ((days - 186) % 30);
+      }
+      return { jy, jm, jd };
+    }
+
+    function jalaliToGregorian(jy, jm, jd) {
+      jy += 1595;
+      let days = -355668 + (365 * jy) + (parseInt(jy / 33) * 8) + parseInt(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? (jm - 1) * 31 : ((jm - 7) * 30) + 186);
+      let gy = 400 * parseInt(days / 146097);
+      days %= 146097;
+      if (days > 36524) {
+        days--;
+        gy += 100 * parseInt(days / 36524);
+        days %= 36524;
+        if (days >= 365) days++;
+      }
+      gy += 4 * parseInt(days / 1461);
+      days %= 1461;
+      if (days > 365) {
+        gy += parseInt((days - 1) / 365);
+        days = (days - 1) % 365;
+      }
+      let gd = days + 1;
+      const sal_a = [0, 31, ((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let gm;
+      for (gm = 0; gm < 13 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+      return { gy, gm, gd };
+    }
+
+    function gregorianToHijri(dateObj) {
+      try {
+        const parts = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(dateObj);
+        const y = parts.find(p => p.type === "year")?.value || "1448";
+        const m = parts.find(p => p.type === "month")?.value || "01";
+        const d = parts.find(p => p.type === "day")?.value || "01";
+        return `${y.replace(/\D/g, "")}/${m.padStart(2, "0")}/${d.padStart(2, "0")}`;
+      } catch (e) {
+        return "1448/06/01";
+      }
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function buildRecordCode(jalaliDateStr) {
+      const parts = (jalaliDateStr || "").split("/").map(Number);
+      const jy = parts[0] || 1405;
+      const jm = parts[1] || 1;
+      const jd = parts[2] || 1;
+      const prefix = MONTH_CODES[jm] || "Farv";
+      return `${prefix}${jy}${pad2(jm)}${pad2(jd)}`;
+    }
+
+    function normalizeJalaliInput(raw, calType) {
+      const clean = (raw || "").trim().replace(/-/g, "/");
+      const parts = clean.split("/").map(Number);
+      if (parts.length === 3 && !parts.some(isNaN)) {
+        if (calType === "jalali") {
+          return `${parts[0]}/${pad2(parts[1])}/${pad2(parts[2])}`;
+        }
+        if (calType === "gregorian") {
+          const j = gregorianToJalali(parts[0], parts[1], parts[2]);
+          return `${j.jy}/${pad2(j.jm)}/${pad2(j.jd)}`;
+        }
+        if (calType === "hijri") {
+          const approxG = new Date(Date.UTC(parts[0] + 579, parts[1] - 1, parts[2]));
+          const j = gregorianToJalali(approxG.getUTCFullYear(), approxG.getUTCMonth() + 1, approxG.getUTCDate());
+          return `${j.jy}/${pad2(j.jm)}/${pad2(j.jd)}`;
+        }
+      }
+      const now = new Date();
+      const j = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      return `${j.jy}/${pad2(j.jm)}/${pad2(j.jd)}`;
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const clockEl = document.getElementById("liveClock");
+      if (clockEl) clockEl.textContent = now.toLocaleTimeString("fa-IR");
+
+      const j = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      const jStr = `${j.jy}/${pad2(j.jm)}/${pad2(j.jd)}`;
+      const gStr = `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+      const hStr = gregorianToHijri(now);
+
+      const jEl = document.getElementById("jalaliDateStr");
+      const gEl = document.getElementById("gregorianDateStr");
+      const hEl = document.getElementById("hijriDateStr");
+      if (jEl) jEl.textContent = jStr;
+      if (gEl) gEl.textContent = gStr;
+      if (hEl) hEl.textContent = hStr;
+    }
+
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+      if (tabName === "archive") renderArchive();
+    }
+
+    // میانبرهای صفحه‌کلید
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        dismissBackupAlert();
+      }
+      if (e.altKey) {
+        const map = { "0": "home", "1": "reminders", "2": "notes", "3": "checks", "4": "archive", "5": "profile", "6": "backup", "7": "tools", "8": "management" };
+        if (map[e.key]) {
+          e.preventDefault();
+          switchTab(map[e.key]);
+        }
+      }
+    });
+
+    function getTodayJalali() {
+      const now = new Date();
+      const j = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      return `${j.jy}/${pad2(j.jm)}/${pad2(j.jd)}`;
+    }
+
+    function updateDueSummary() {
+      const today = getTodayJalali();
+      const dueRem = state.reminders.filter(r => r.alarm && r.jalaliDate <= today).length;
+      const dueNote = state.notes.filter(n => n.alarm && (n.alarmDate || n.jalaliDate) <= today).length;
+      const dueChk = state.checks.filter(c => c.status !== "paid" && c.alarm && c.dueDate <= today).length;
+      const total = dueRem + dueNote + dueChk;
+      const el = document.getElementById("dueSummaryText");
+      if (el) el.textContent = `رویداد سررسید شده: ${total} مورد`;
+    }
+
+    // یادآوری‌ها
+    function saveReminder(e) {
+      e.preventDefault();
+      const editId = document.getElementById("remEditId").value;
+      const calType = document.getElementById("remCalType").value;
+      const jDate = normalizeJalaliInput(document.getElementById("remDate").value, calType);
+      const baseYear = parseInt(document.getElementById("remBaseYear").value, 10);
+      const currentYear = parseInt(jDate.split("/")[0], 10);
+      const ageCalc = (!isNaN(baseYear) && currentYear > baseYear) ? `${currentYear - baseYear} سال` : "";
+
+      const item = {
+        id: editId || String(Date.now()),
+        code: buildRecordCode(jDate),
+        kind: "reminder",
+        title: document.getElementById("remTitle").value.trim(),
+        calType,
+        rawDate: document.getElementById("remDate").value.trim(),
+        jalaliDate: jDate,
+        repeat: document.getElementById("remRepeat").value,
+        advanceDays: Number(document.getElementById("remAdvance").value || 0),
+        ageCalc,
+        desc: document.getElementById("remDesc").value.trim(),
+        alarm: document.getElementById("remAlarm").checked,
+        notify: document.getElementById("remNotify").checked
+      };
+
+      if (editId) {
+        state.reminders = state.reminders.map(r => r.id === editId ? item : r);
+      } else {
+        state.reminders.unshift(item);
+      }
+      persistState();
+      resetReminderForm();
+      refreshAllViews();
+      if (item.notify) dispatchExternalNotification(item);
+    }
+
+    function resetReminderForm() {
+      document.getElementById("remEditId").value = "";
+      document.getElementById("remTitle").value = "";
+      document.getElementById("remDate").value = "";
+      document.getElementById("remBaseYear").value = "";
+      document.getElementById("remDesc").value = "";
+    }
+
+    function renderReminders() {
+      const qText = (document.getElementById("remSearchText")?.value || "").trim().toLowerCase();
+      const qCode = (document.getElementById("remSearchCode")?.value || "").trim().toLowerCase();
+      const list = state.reminders.filter(r => {
+        const matchText = !qText || r.title.toLowerCase().includes(qText) || (r.desc || "").toLowerCase().includes(qText);
+        const matchCode = !qCode || r.code.toLowerCase().includes(qCode) || r.jalaliDate.toLowerCase().includes(qCode);
+        return matchText && matchCode;
+      });
+      const el = document.getElementById("remindersList");
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = "<p style='color:var(--muted);'>یادآوری ثبت نشده است.</p>";
+        return;
+      }
+      el.innerHTML = list.map(r => `
+        <div class="list-row">
+          <div>
+            <span class="badge">${r.code}</span>
+            <strong>${r.title}</strong>
+            <div style="font-size:0.82rem; color:var(--muted);">
+              تاریخ: ${r.jalaliDate} | تکرار: ${r.repeat} ${r.ageCalc ? `| محاسبه: ${r.ageCalc}` : ""} ${r.alarm ? "| 🔔 آلارم" : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="openDetail('reminder','${r.id}')">مشاهده</button>
+            <button type="button" class="btn btn-sm" onclick="editReminder('${r.id}')">ویرایش</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('reminder','${r.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editReminder(id) {
+      const r = state.reminders.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("remEditId").value = r.id;
+      document.getElementById("remTitle").value = r.title;
+      document.getElementById("remCalType").value = r.calType || "jalali";
+      document.getElementById("remDate").value = r.rawDate || r.jalaliDate;
+      document.getElementById("remRepeat").value = r.repeat || "هرگز";
+      document.getElementById("remAdvance").value = r.advanceDays || 0;
+      document.getElementById("remDesc").value = r.desc || "";
+      document.getElementById("remAlarm").checked = !!r.alarm;
+      document.getElementById("remNotify").checked = !!r.notify;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // یادداشت‌ها
+    function saveNote(e) {
+      e.preventDefault();
+      const editId = document.getElementById("noteEditId").value;
+      const jDate = normalizeJalaliInput(document.getElementById("noteDate").value || getTodayJalali(), "jalali");
+      const item = {
+        id: editId || String(Date.now()),
+        code: buildRecordCode(jDate),
+        kind: "note",
+        title: document.getElementById("noteTitle").value.trim(),
+        jalaliDate: jDate,
+        body: document.getElementById("noteBody").value.trim(),
+        alarm: document.getElementById("noteAlarm").checked,
+        alarmDate: document.getElementById("noteAlarmDate").value.trim()
+      };
+      if (editId) {
+        state.notes = state.notes.map(n => n.id === editId ? item : n);
+      } else {
+        state.notes.unshift(item);
+      }
+      persistState();
+      resetNoteForm();
+      refreshAllViews();
+    }
+
+    function resetNoteForm() {
+      document.getElementById("noteEditId").value = "";
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteDate").value = getTodayJalali();
+      document.getElementById("noteBody").value = "";
+      document.getElementById("noteAlarm").checked = false;
+      document.getElementById("noteAlarmDate").value = "";
+    }
+
+    function renderNotes() {
+      const qText = (document.getElementById("noteSearchText")?.value || "").trim().toLowerCase();
+      const qCode = (document.getElementById("noteSearchCode")?.value || "").trim().toLowerCase();
+      const list = state.notes.filter(n => {
+        const matchText = !qText || n.title.toLowerCase().includes(qText) || n.body.toLowerCase().includes(qText);
+        const matchCode = !qCode || n.code.toLowerCase().includes(qCode) || n.jalaliDate.toLowerCase().includes(qCode);
+        return matchText && matchCode;
+      });
+      const el = document.getElementById("notesList");
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = "<p style='color:var(--muted);'>یادداشتی ثبت نشده است.</p>";
+        return;
+      }
+      el.innerHTML = list.map(n => `
+        <div class="list-row">
+          <div>
+            <span class="badge">${n.code}</span>
+            <strong>${n.title}</strong>
+            <div style="font-size:0.82rem; color:var(--muted);">تاریخ: ${n.jalaliDate} ${n.alarm ? "| 🔔 آلارم" : ""}</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="openDetail('note','${n.id}')">مشاهده</button>
+            <button type="button" class="btn btn-sm" onclick="editNote('${n.id}')">ویرایش</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('note','${n.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editNote(id) {
+      const n = state.notes.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById("noteEditId").value = n.id;
+      document.getElementById("noteTitle").value = n.title;
+      document.getElementById("noteDate").value = n.jalaliDate;
+      document.getElementById("noteBody").value = n.body;
+      document.getElementById("noteAlarm").checked = !!n.alarm;
+      document.getElementById("noteAlarmDate").value = n.alarmDate || "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // اقساط و چک
+    function saveCheck(e) {
+      e.preventDefault();
+      const editId = document.getElementById("chkEditId").value;
+      const dueDate = normalizeJalaliInput(document.getElementById("chkDueDate").value, "jalali");
+      const existing = state.checks.find(c => c.id === editId);
+      const item = {
+        id: editId || String(Date.now()),
+        code: buildRecordCode(dueDate),
+        kind: "check",
+        type: document.getElementById("chkType").value,
+        bank: document.getElementById("chkBank").value,
+        amount: Number(document.getElementById("chkAmount").value || 0),
+        dueDate,
+        number: document.getElementById("chkNumber").value.trim(),
+        advanceDays: Number(document.getElementById("chkAdvance").value || 0),
+        desc: document.getElementById("chkDesc").value.trim(),
+        alarm: document.getElementById("chkAlarm").checked,
+        status: existing ? existing.status : "pending"
+      };
+      if (editId) {
+        state.checks = state.checks.map(c => c.id === editId ? item : c);
+      } else {
+        state.checks.unshift(item);
+      }
+      persistState();
+      resetCheckForm();
+      refreshAllViews();
+    }
+
+    function resetCheckForm() {
+      document.getElementById("chkEditId").value = "";
+      document.getElementById("chkAmount").value = "";
+      document.getElementById("chkDueDate").value = "";
+      document.getElementById("chkNumber").value = "";
+      document.getElementById("chkDesc").value = "";
+    }
+
+    function toggleCheckStatus(id) {
+      state.checks = state.checks.map(c => c.id === id ? { ...c, status: c.status === "paid" ? "pending" : "paid" } : c);
+      persistState();
+      refreshAllViews();
+    }
+
+    function renderChecks() {
+      const qText = (document.getElementById("chkSearchText")?.value || "").trim().toLowerCase();
+      const statusFilter = document.getElementById("chkStatusFilter")?.value || "all";
+
+      const pendingSum = state.checks.filter(c => c.status !== "paid").reduce((acc, c) => acc + (c.amount || 0), 0);
+      const totalEl = document.getElementById("pendingChecksTotal");
+      if (totalEl) totalEl.textContent = `مانده در انتظار: ${pendingSum.toLocaleString("fa-IR")} تومان`;
+
+      const list = state.checks.filter(c => {
+        const matchStatus = statusFilter === "all" || c.status === statusFilter;
+        const matchText = !qText || c.bank.toLowerCase().includes(qText) || (c.desc || "").toLowerCase().includes(qText) || (c.number || "").toLowerCase().includes(qText) || c.code.toLowerCase().includes(qText);
+        return matchStatus && matchText;
+      });
+
+      const el = document.getElementById("checksList");
+      if (!el) return;
+      if (!list.length) {
+        el.innerHTML = "<p style='color:var(--muted);'>موردی ثبت نشده است.</p>";
+        return;
+      }
+
+      el.innerHTML = list.map(c => `
+        <div class="list-row">
+          <div>
+            <span class="badge">${c.code}</span>
+            <strong>${c.type} بانک ${c.bank}</strong> — <span>${Number(c.amount).toLocaleString("fa-IR")} تومان</span>
+            <div style="font-size:0.82rem; color:var(--muted);">
+              سررسید: ${c.dueDate} | وضعیت: ${c.status === "paid" ? "پاس‌شده" : "در انتظار"} ${c.number ? `| شماره: ${c.number}` : ""}
+            </div>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm" onclick="toggleCheckStatus('${c.id}')">${c.status === "paid" ? "در انتظار" : "پاس شد"}</button>
+            <button type="button" class="btn btn-sm" onclick="openDetail('check','${c.id}')">مشاهده</button>
+            <button type="button" class="btn btn-sm" onclick="editCheck('${c.id}')">ویرایش</button>
+            <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('check','${c.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function editCheck(id) {
+      const c = state.checks.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById("chkEditId").value = c.id;
+      document.getElementById("chkType").value = c.type;
+      document.getElementById("chkBank").value = c.bank;
+      document.getElementById("chkAmount").value = c.amount;
+      document.getElementById("chkDueDate").value = c.dueDate;
+      document.getElementById("chkNumber").value = c.number || "";
+      document.getElementById("chkAdvance").value = c.advanceDays || 0;
+      document.getElementById("chkDesc").value = c.desc || "";
+      document.getElementById("chkAlarm").checked = !!c.alarm;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function deleteItem(kind, id) {
+      if (!confirm("آیا از حذف این مورد مطمئن هستید؟")) return;
+      if (kind === "reminder") state.reminders = state.reminders.filter(x => x.id !== id);
+      if (kind === "note") state.notes = state.notes.filter(x => x.id !== id);
+      if (kind === "check") state.checks = state.checks.filter(x => x.id !== id);
+      persistState();
+      closeDetailModal();
+      refreshAllViews();
+    }
+
+    // آرشیو و تقویم ماهانه
+    function setArchiveCategory(cat) {
+      currentArchiveCat = cat;
+      document.querySelectorAll(".archive-cat-btn").forEach(b => {
+        b.classList.toggle("btn-primary", b.dataset.cat === cat);
+      });
+      renderArchive();
+    }
+
+    function renderArchive() {
+      const q = (document.getElementById("archiveGlobalSearch")?.value || "").trim().toLowerCase();
+      const combined = [
+        ...state.reminders.map(r => ({ kind: "reminder", kindLabel: "یادآوری", title: r.title, date: r.jalaliDate, code: r.code, text: r.desc || "", raw: r })),
+        ...state.notes.map(n => ({ kind: "note", kindLabel: "یادداشت", title: n.title, date: n.jalaliDate, code: n.code, text: n.body || "", raw: n })),
+        ...state.checks.map(c => ({ kind: "check", kindLabel: "اقساط/چک", title: `${c.type} ${c.bank} (${Number(c.amount).toLocaleString("fa-IR")} تومان)`, date: c.dueDate, code: c.code, text: c.desc || "", raw: c }))
+      ].filter(item => {
+        const matchCat = currentArchiveCat === "all" || item.kind === currentArchiveCat;
+        const matchQuery = !q || item.title.toLowerCase().includes(q) || item.text.toLowerCase().includes(q) || item.code.toLowerCase().includes(q) || item.date.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      const listEl = document.getElementById("archiveList");
+      if (!listEl) return;
+      if (!combined.length) {
+        listEl.innerHTML = "<p style='color:var(--muted);'>موردی در آرشیو یافت نشد.</p>";
+      } else {
+        listEl.innerHTML = combined.map(item => `
+          <div class="list-row">
+            <div>
+              <span class="badge">${item.kindLabel} | ${item.code}</span>
+              <strong>${item.title}</strong>
+              <div style="font-size:0.82rem; color:var(--muted);">تاریخ: ${item.date}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" onclick="openDetail('${item.kind}','${item.raw.id}')">مشاهده</button>
+              <button type="button" class="btn btn-sm" onclick="quickShareItem('${item.kind}','${item.raw.id}','text')">ارسال متن</button>
+              <button type="button" class="btn btn-sm" onclick="quickShareItem('${item.kind}','${item.raw.id}','image')">ارسال عکس</button>
+              <button type="button" class="btn btn-sm" onclick="quickShareItem('${item.kind}','${item.raw.id}','pdf')">ارسال PDF</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      renderMonthlyCalendar();
+    }
+
+    function renderMonthlyCalendar() {
+      const box = document.getElementById("monthlyCalendarBox");
+      if (!box) return;
+      const now = new Date();
+      const j = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+      const prefix = `${j.jy}/${pad2(j.jm)}/`;
+      const monthEvents = [
+        ...state.reminders.filter(r => r.jalaliDate.startsWith(prefix)).map(r => `یادآوری (${r.jalaliDate}): ${r.title}`),
+        ...state.notes.filter(n => n.jalaliDate.startsWith(prefix)).map(n => `یادداشت (${n.jalaliDate}): ${n.title}`),
+        ...state.checks.filter(c => c.dueDate.startsWith(prefix)).map(c => `اقساط/چک (${c.dueDate}): ${c.type} ${c.bank}`)
+      ];
+      box.innerHTML = `
+        <div style="font-size:0.88rem; color:var(--muted); margin-bottom:8px;">ماه جاری: ${j.jy}/${pad2(j.jm)} — تعداد رویدادها: ${monthEvents.length}</div>
+        ${monthEvents.length ? monthEvents.map(e => `<div class="list-row" style="padding:8px 10px; font-size:0.86rem;">${e}</div>`).join("") : "<div style='color:var(--muted); font-size:0.86rem;'>رویدادی برای این ماه ثبت نشده است.</div>"}
+      `;
+    }
+
+    // مشاهده و خروجی‌ها (متن، عکس PNG، PDF، پرینتر حرارتی)
+    function formatItemText(kind, item) {
+      if (kind === "reminder") {
+        return `دستیار VPCDR
+کد: ${item.code}
+عنوان: ${item.title}
+تاریخ شمسی: ${item.jalaliDate}
+تکرار: ${item.repeat}${item.ageCalc ? `
+محاسبه: ${item.ageCalc}` : ""}${item.desc ? `
+شرح: ${item.desc}` : ""}`;
+      }
+      if (kind === "note") {
+        return `دستیار VPCDR
+کد: ${item.code}
+یادداشت: ${item.title}
+تاریخ: ${item.jalaliDate}
+
+${item.body}`;
+      }
+      return `دستیار VPCDR
+کد: ${item.code}
+${item.type} بانک ${item.bank}
+مبلغ: ${Number(item.amount).toLocaleString("fa-IR")} تومان
+سررسید: ${item.dueDate}
+وضعیت: ${item.status === "paid" ? "پاس‌شده" : "در انتظار"}${item.desc ? `
+شرح: ${item.desc}` : ""}`;
+    }
+
+    function openDetail(kind, id) {
+      let item = null;
+      if (kind === "reminder") item = state.reminders.find(x => x.id === id);
+      if (kind === "note") item = state.notes.find(x => x.id === id);
+      if (kind === "check") item = state.checks.find(x => x.id === id);
+      if (!item) return;
+
+      currentDetailItem = { kind, item };
+      document.getElementById("detailModalTitle").textContent = `جزئیات (${item.code})`;
+      document.getElementById("detailModalBody").innerHTML = `<pre style="white-space:pre-wrap; background:var(--surface-2); padding:12px; border-radius:10px; font-size:0.88rem;">${formatItemText(kind, item)}</pre>`;
+      document.getElementById("detailModalActions").innerHTML = `
+        <button type="button" class="btn btn-sm" onclick="copyItemText()">کپی متن</button>
+        <button type="button" class="btn btn-sm" onclick="shareViaSystem()">اشتراک‌گذاری</button>
+        <button type="button" class="btn btn-sm" onclick="exportItemImage()">خروجی عکس (PNG)</button>
+        <button type="button" class="btn btn-sm" onclick="exportItemPdf()">خروجی / چاپ PDF</button>
+        <button type="button" class="btn btn-sm" onclick="printThermal()">چاپ حرارتی</button>
+        <button type="button" class="btn btn-sm btn-danger" onclick="deleteItem('${kind}','${item.id}')">حذف</button>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
+      currentDetailItem = null;
+    }
+
+    function quickShareItem(kind, id, mode) {
+      openDetail(kind, id);
+      if (mode === "text") copyItemText();
+      if (mode === "image") exportItemImage();
+      if (mode === "pdf") exportItemPdf();
+    }
+
+    function copyItemText() {
+      if (!currentDetailItem) return;
+      const txt = formatItemText(currentDetailItem.kind, currentDetailItem.item);
+      navigator.clipboard?.writeText(txt);
+      alert("متن کپی شد.");
+    }
+
+    function shareViaSystem() {
+      if (!currentDetailItem) return;
+      const txt = formatItemText(currentDetailItem.kind, currentDetailItem.item);
+      if (navigator.share) {
+        navigator.share({ title: "دستیار VPCDR", text: txt }).catch(() => {});
+      } else {
+        copyItemText();
+      }
+    }
+
+    function exportItemImage() {
+      if (!currentDetailItem) return;
+      const themeObj = THEMES.find(t => t.id === state.theme) || THEMES[0];
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 440;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = themeObj.color;
+      ctx.fillRect(0, 0, canvas.width, 72);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 24px Vazirmatn, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`دستیار VPCDR — ${currentDetailItem.item.code}`, 688, 45);
+
+      ctx.fillStyle = "#1b2430";
+      ctx.font = "18px Vazirmatn, sans-serif";
+      const lines = formatItemText(currentDetailItem.kind, currentDetailItem.item).split("
+");
+      lines.forEach((line, idx) => {
+        ctx.fillText(line, 688, 115 + (idx * 34));
+      });
+
+      const link = document.createElement("a");
+      link.download = `${currentDetailItem.item.code}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function exportItemPdf() {
+      if (!currentDetailItem) return;
+      const pArea = document.getElementById("printArea");
+      pArea.innerHTML = `<h2>دستیار VPCDR</h2><pre style="white-space:pre-wrap; font-family:Vazirmatn,sans-serif;">${formatItemText(currentDetailItem.kind, currentDetailItem.item)}</pre>`;
+      pArea.classList.remove("hidden");
+      window.print();
+      pArea.classList.add("hidden");
+    }
+
+    function printThermal() {
+      if (!currentDetailItem) return;
+      const pArea = document.getElementById("printArea");
+      pArea.innerHTML = `<div style="width:58mm; font-size:11px; font-family:Vazirmatn,sans-serif;"><div style="text-align:center; font-weight:bold;">دستیار VPCDR</div><hr/><pre style="white-space:pre-wrap; margin:0;">${formatItemText(currentDetailItem.kind, currentDetailItem.item)}</pre><hr/><div style="text-align:center;">وحید گل دی پور</div></div>`;
+      pArea.classList.remove("hidden");
+      window.print();
+      pArea.classList.add("hidden");
+    }
+
+    function dispatchExternalNotification(item) {
+      const text = encodeURIComponent(formatItemText("reminder", item));
+      if (confirm("آیا مایلید متن یادآوری را برای ارسال در تلگرام باز کنید؟")) {
+        window.open(`https://t.me/share/url?text=${text}`, "_blank");
+      }
+    }
+
+    // پروفایل
+    function handleImageUpload(inputId, hiddenId) {
+      const file = document.getElementById(inputId)?.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById(hiddenId).value = reader.result;
+        loadProfilePreviews();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function loadProfilePreviews() {
+      const av = document.getElementById("profAvatarData")?.value;
+      const lg = document.getElementById("profLogoData")?.value;
+      const avImg = document.getElementById("profAvatarPreview");
+      const lgImg = document.getElementById("profLogoPreview");
+      if (avImg) { avImg.src = av || ""; avImg.style.display = av ? "block" : "none"; }
+      if (lgImg) { lgImg.src = lg || ""; lgImg.style.display = lg ? "block" : "none"; }
+    }
+
+    function loadProfileForm() {
+      document.getElementById("profName").value = state.profile.name || "";
+      document.getElementById("profPhone").value = state.profile.phone || "";
+      document.getElementById("profEmail").value = state.profile.email || "";
+      document.getElementById("profRole").value = state.profile.role || "";
+      document.getElementById("profAvatarData").value = state.profile.avatar || "";
+      document.getElementById("profLogoData").value = state.profile.logo || "";
+      loadProfilePreviews();
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.profile = {
+        name: document.getElementById("profName").value.trim(),
+        phone: document.getElementById("profPhone").value.trim(),
+        email: document.getElementById("profEmail").value.trim(),
+        role: document.getElementById("profRole").value.trim(),
+        avatar: document.getElementById("profAvatarData").value,
+        logo: document.getElementById("profLogoData").value
+      };
+      persistState();
+      alert("پروفایل ذخیره شد.");
+    }
+
+    // پشتیبان‌گیری و هشدار ۳ روزه
+    function checkThreeDayBackupAlert() {
+      const diffDays = (Date.now() - (state.backup.lastBackupAt || 0)) / (1000 * 60 * 60 * 24);
+      if (diffDays >= 3) {
+        document.getElementById("backupAlertModal").classList.add("open");
+      }
+    }
+
+    function dismissBackupAlert() {
+      document.getElementById("backupAlertModal").classList.remove("open");
+    }
+
+    function markBackupDone() {
+      state.backup.lastBackupAt = Date.now();
+      persistState();
+      alert("تاریخ بکاپ امروز ثبت شد.");
+    }
+
+    function exportBackupJson() {
+      const payload = {
+        app: "VPCDR_ASSISTANT",
+        exportedAt: new Date().toISOString(),
+        reminders: state.reminders,
+        notes: state.notes,
+        checks: state.checks,
+        profile: state.profile
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `vpcdr-backup-${getTodayJalali().replace(/\//g, "-")}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      markBackupDone();
+    }
+
+    function triggerBackupImport() {
+      document.getElementById("backupFileInput").click();
+    }
+
+    function previewBackupFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          state.pendingBackupImport = data;
+          const rCount = (data.reminders || []).length;
+          const nCount = (data.notes || []).length;
+          const cCount = (data.checks || []).length;
+          const box = document.getElementById("backupPreviewBox");
+          box.classList.remove("hidden");
+          box.innerHTML = `
+            <div><strong>پیش‌نمایش فایل:</strong> ${rCount} یادآوری، ${nCount} یادداشت، ${cCount} قسط/چک</div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="applyBackupImport('merge')">ادغام هوشمند (Merge)</button>
+              <button type="button" class="btn btn-sm" onclick="applyBackupImport('replace')">جایگزینی کامل</button>
+            </div>
+          `;
+        } catch (err) {
+          alert("فایل JSON معتبر نیست.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function applyBackupImport(mode) {
+      const data = state.pendingBackupImport;
+      if (!data) return;
+      if (mode === "replace") {
+        state.reminders = data.reminders || [];
+        state.notes = data.notes || [];
+        state.checks = data.checks || [];
+      } else {
+        const mergeById = (arrA, arrB) => {
+          const map = new Map();
+          [...(arrA || []), ...(arrB || [])].forEach(item => map.set(item.id, item));
+          return Array.from(map.values());
+        };
+        state.reminders = mergeById(state.reminders, data.reminders);
+        state.notes = mergeById(state.notes, data.notes);
+        state.checks = mergeById(state.checks, data.checks);
+      }
+      if (data.profile) state.profile = { ...state.profile, ...data.profile };
+      state.pendingBackupImport = null;
+      document.getElementById("backupPreviewBox").classList.add("hidden");
+      persistState();
+      refreshAllViews();
+      alert("بازیابی اطلاعات با موفقیت انجام شد.");
+    }
+
+    function loadBackupForm() {
+      document.getElementById("cloudSyncUrl").value = state.backup.cloudUrl || "";
+      document.getElementById("autoSyncMode").value = state.backup.autoSyncMode || "local";
+    }
+
+    function saveSyncSettings() {
+      state.backup.cloudUrl = document.getElementById("cloudSyncUrl").value.trim();
+      state.backup.autoSyncMode = document.getElementById("autoSyncMode").value;
+      persistState();
+    }
+
+    // ابزارها
+    function selectTool(toolKey) {
+      document.querySelectorAll(".tool-icon-btn").forEach(b => b.classList.toggle("active", b.dataset.tool === toolKey));
+      document.querySelectorAll(".tool-panel").forEach(p => p.classList.toggle("hidden", p.id !== `tool-${toolKey}`));
+    }
+
+    function runDateConversion() {
+      const type = document.getElementById("convSourceType").value;
+      const raw = document.getElementById("convDateInput").value.trim() || getTodayJalali();
+      const parts = raw.split("/").map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return;
+
+      let gDate, jObj, hStr;
+      if (type === "jalali") {
+        const g = jalaliToGregorian(parts[0], parts[1], parts[2]);
+        gDate = new Date(g.gy, g.gm - 1, g.gd);
+        jObj = { jy: parts[0], jm: parts[1], jd: parts[2] };
+      } else if (type === "gregorian") {
+        gDate = new Date(parts[0], parts[1] - 1, parts[2]);
+        jObj = gregorianToJalali(parts[0], parts[1], parts[2]);
+      } else {
+        gDate = new Date(Date.UTC(parts[0] + 579, parts[1] - 1, parts[2]));
+        jObj = gregorianToJalali(gDate.getUTCFullYear(), gDate.getUTCMonth() + 1, gDate.getUTCDate());
+      }
+      hStr = gregorianToHijri(gDate);
+      const gStr = `${gDate.getFullYear()}-${pad2(gDate.getMonth() + 1)}-${pad2(gDate.getDate())}`;
+      document.getElementById("convResult").innerHTML = `
+        <div>شمسی: ${jObj.jy}/${pad2(jObj.jm)}/${pad2(jObj.jd)}</div>
+        <div>میلادی: ${gStr}</div>
+        <div>قمری: ${hStr}</div>
+      `;
+    }
+
+    function runPercentCalc() {
+      const base = Number(document.getElementById("pctBase").value || 0);
+      const rate = Number(document.getElementById("pctRate").value || 0);
+      const newVal = Number(document.getElementById("pctNewVal").value || 0);
+      const partVal = (base * rate) / 100;
+      const changePct = base ? (((newVal - base) / base) * 100).toFixed(2) : 0;
+      document.getElementById("pctResult").innerHTML = `
+        <div>مقدار ${rate}٪ از ${base.toLocaleString("fa-IR")}: <strong>${partVal.toLocaleString("fa-IR")}</strong></div>
+        <div>افزایش درصدی: <strong>${(base + partVal).toLocaleString("fa-IR")}</strong> | کاهش درصدی: <strong>${(base - partVal).toLocaleString("fa-IR")}</strong></div>
+        <div>تغییر درصدی نسبت به مقدار جدید: <strong>${changePct}%</strong></div>
+      `;
+    }
+
+    function runCheckDiscount() {
+      const face = Number(document.getElementById("chkFaceVal").value || 0);
+      const annualRate = Number(document.getElementById("chkAnnualRate").value || 0);
+      const days = Number(document.getElementById("chkDays").value || 0);
+      const discountAmt = Math.round((face * (annualRate / 100) * days) / 365);
+      const netVal = face - discountAmt;
+      document.getElementById("chkDiscountResult").innerHTML = `
+        <div>مبلغ کسر تنزیل: <strong>${discountAmt.toLocaleString("fa-IR")} تومان</strong></div>
+        <div>مبلغ خالص دریافتی: <strong>${netVal.toLocaleString("fa-IR")} تومان</strong></div>
+      `;
+    }
+
+    function runFinanceCalc() {
+      const p = Number(document.getElementById("finPrincipal").value || 0);
+      const r = Number(document.getElementById("finMonthlyRate").value || 0) / 100;
+      const n = Math.max(1, Number(document.getElementById("finMonths").value || 1));
+      const totalInterest = Math.round(p * r * n);
+      const totalPayable = p + totalInterest;
+      const monthlyInstallment = Math.round(totalPayable / n);
+      document.getElementById("finResult").innerHTML = `
+        <div>مبلغ هر قسط: <strong>${monthlyInstallment.toLocaleString("fa-IR")} تومان</strong></div>
+        <div>جمع سود: <strong>${totalInterest.toLocaleString("fa-IR")} تومان</strong> | جمع کل: <strong>${totalPayable.toLocaleString("fa-IR")} تومان</strong></div>
+      `;
+    }
+
+    // مدیریت رمز و لایسنس
+    async function changePassword() {
+      const p1 = document.getElementById("newPassInput").value;
+      const p2 = document.getElementById("confirmPassInput").value;
+      if (!p1 || p1 !== p2) {
+        alert("رمز جدید و تکرار آن باید یکسان و غیرخالی باشند.");
+        return;
+      }
+      state.auth.passHash = await sha256(p1);
+      persistState();
+      document.getElementById("newPassInput").value = "";
+      document.getElementById("confirmPassInput").value = "";
+      alert("رمز عبور با موفقیت تغییر کرد.");
+    }
+
+    async function resetDefaultPassword() {
+      if (!confirm("رمز عبور به 2114 بازگردانده شود؟")) return;
+      state.auth.passHash = await sha256("2114");
+      persistState();
+      alert("رمز عبور به 2114 بازگشت.");
+    }
+
+    function generateLicenseKey() {
+      const devId = (document.getElementById("licDeviceId").value || "DEVICE").trim().toUpperCase();
+      const days = Number(document.getElementById("licPeriod").value || 7);
+      const expDate = new Date(Date.now() + days * 86400000);
+      const jExp = gregorianToJalali(expDate.getFullYear(), expDate.getMonth() + 1, expDate.getDate());
+      const expJalaliStr = `${jExp.jy}/${pad2(jExp.jm)}/${pad2(jExp.jd)}`;
+      const expGregStr = `${expDate.getFullYear()}-${pad2(expDate.getMonth() + 1)}-${pad2(expDate.getDate())}`;
+
+      let sum = 0;
+      for (const ch of `${devId}-${days}`) sum = (sum * 31 + ch.charCodeAt(0)) % 999999;
+      const serial = `VPCDR-${days}D-${String(sum).padStart(6, "0")}`;
+
+      document.getElementById("licOutput").innerHTML = `
+        <div style="background:var(--surface-2); padding:10px; border-radius:10px; font-size:0.88rem;">
+          <div><strong>سریال:</strong> <code>${serial}</code></div>
+          <div><strong>انقضای شمسی:</strong> ${expJalaliStr} | <strong>میلادی:</strong> ${expGregStr}</div>
+        </div>
+      `;
+    }
+
+    function sendSupportMessage(channel) {
+      const msg = encodeURIComponent((document.getElementById("supportMsgText").value || "سلام وحید گل دی پور").trim());
+      if (channel === "telegram") {
+        window.open(`https://t.me/VGPCDR?text=${msg}`, "_blank");
+      } else if (channel === "email") {
+        window.location.href = `mailto:v.goldypoor@gmail.com?subject=VPCDR%20Assistant&body=${msg}`;
+      } else if (channel === "sms") {
+        window.location.href = `sms:09371226509?body=${msg}`;
+      }
+    }
+
+    function refreshAllViews() {
+      updateDueSummary();
+      renderReminders();
+      renderNotes();
+      renderChecks();
+      renderArchive();
+    }
+
+    initState();
+  </script>
+</body>
+</html>
