@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دستیار VPCDR — حسابداری، فاکتور و سند</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #0b1120;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #24324d;
+      --primary: #38bdf8;
+      --primary-ink: #041c2c;
+      --success: #22c55e;
+      --success-ink: #052e16;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 14px 32px;
+    }
+
+    /* هدر اصلی */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(19, 28, 49, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      white-space: nowrap;
+    }
+
+    .badge.active-lic {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
+    }
+
+    .badge.free-lic {
+      border-color: rgba(245, 158, 94, 0.45);
+      color: #fcd34d;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* منوی همبرگری */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.7);
+      display: none;
+      z-index: 40;
+    }
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -285px;
+      width: 275px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 14px;
+      z-index: 50;
+      transition: right 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer.open { right: 0; }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .nav-item.active,
+    .nav-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--primary);
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    /* نوار ناوبری هر صفحه */
+    .page-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .stat-val.pos { color: #86efac; }
+    .stat-val.neg { color: #fca5a5; }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+
+    .num {
+      direction: ltr;
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-success { background: var(--success); color: var(--success-ink); }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .banner {
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .banner.show { display: block; }
+    .banner.ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); color: #bbf7d0; }
+    .banner.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+    .banner.info { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd; }
+
+    /* ردیف‌های جمع‌وجور لیست‌ها */
+    .compact-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .row-main { min-width: 0; flex: 1; }
+    .row-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+
+    .detail-item:last-child { border-bottom: none; }
+    .detail-label { color: var(--muted); }
+
+    .invoice-items-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .mini-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.82rem;
+    }
+
+    .mini-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <!-- منوی همبرگری -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="منوی دستیار VPCDR">
+    <div class="drawer-head">
+      <h2 class="drawer-title">دستیار VPCDR</h2>
+      <button type="button" id="closeDrawerBtn" class="icon-btn" aria-label="بستن منو">✕</button>
+    </div>
+    <button type="button" class="nav-item active" data-target="home">پیشخوان و دفترچه</button>
+    <button type="button" class="nav-item" data-target="invoice">صدور فاکتور</button>
+    <button type="button" class="nav-item" data-target="voucher">ثبت سند مالی</button>
+    <button type="button" class="nav-item" data-target="ledger">دفتر اسناد و فاکتورها</button>
+    <button type="button" class="nav-item" data-target="license">لایسنس و دستگاه</button>
+    <button type="button" class="nav-item" data-target="backup">پشتیبان‌گیری و بازیابی</button>
+    <div class="drawer-footer">
+      <div>شناسه دستگاه:</div>
+      <div id="drawerDevId" class="ltr" style="margin-top:3px;">DEV-...</div>
+    </div>
+  </aside>
+
+  <div class="app-shell">
+    <!-- نوار بالایی ساده بدون قفل ورود قبلی -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" id="menuBtn" class="icon-btn" aria-label="باز کردن منو">☰ منو</button>
+        <h1 class="topbar-title">دستیار VPCDR</h1>
+      </div>
+      <span id="licBadge" class="badge free-lic">لایسنس: بررسی...</span>
+    </header>
+
+    <!-- نوار ناوبری هر صفحه -->
+    <div class="page-bar">
+      <h2 id="pageHeading" class="page-heading">پیشخوان و دفترچه</h2>
+      <div class="nav-actions">
+        <button type="button" id="backBtn" class="icon-btn">← بازگشت به عقب</button>
+        <button type="button" id="homeBtn" class="icon-btn">⌂ صفحه اصلی</button>
+      </div>
+    </div>
+
+    <div id="globalBanner" class="banner" role="status" aria-live="polite"></div>
+
+    <!-- صفحه اصلی: پیشخوان حسابداری و یادداشت سریع -->
+    <section id="view-home" class="view active">
+      <div class="card">
+        <div class="grid-3">
+          <div class="stat-box">
+            <span class="stat-label">جمع دریافتی / فروش</span>
+            <span id="statIncome" class="stat-val pos">۰</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">جمع پرداختی / هزینه</span>
+            <span id="statExpense" class="stat-val neg">۰</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">مانده خالص</span>
+            <span id="statBalance" class="stat-val">۰</span>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:0;">
+          <button type="button" id="goInvoiceBtn" class="btn btn-primary">+ صدور فاکتور</button>
+          <button type="button" id="goVoucherBtn" class="btn btn-success">+ ثبت سند مالی</button>
+          <button type="button" id="goLedgerBtn" class="btn btn-ghost">دفتر اسناد و فاکتورها</button>
+          <button type="button" id="goBackupBtn" class="btn btn-ghost">بکاپ و بازیابی</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px; font-size:0.94rem;">یادداشت و سررسید سریع</h3>
+        <div class="grid-2">
+          <div>
+            <label for="noteTitle">عنوان یادداشت / سررسید</label>
+            <input type="text" id="noteTitle" placeholder="مثال: تسویه حساب یا قسط..." />
+          </div>
+          <div>
+            <label for="noteDesc">توضیح کوتاه</label>
+            <input type="text" id="noteDesc" placeholder="جزئیات مختصر..." />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="addNoteBtn" class="btn btn-primary">ثبت یادداشت</button>
+        </div>
+        <div id="notesList" class="compact-list"></div>
+      </div>
+    </section>
+
+    <!-- صفحه صدور فاکتور -->
+    <section id="view-invoice" class="view">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="invType">نوع فاکتور</label>
+            <select id="invType">
+              <option value="فروش">فاکتور فروش</option>
+              <option value="خرید">فاکتور خرید</option>
+            </select>
+          </div>
+          <div>
+            <label for="invParty">نام طرف حساب / مشتری</label>
+            <input type="text" id="invParty" placeholder="نام مشتری یا فروشنده..." />
+          </div>
+          <div>
+            <label for="invDiscount">تخفیف کل (ریال/تومان)</label>
+            <input type="number" id="invDiscount" class="num" value="0" min="0" />
+          </div>
+          <div>
+            <label for="invNote">توضیح فاکتور</label>
+            <input type="text" id="invNote" placeholder="اختیاری..." />
+          </div>
+        </div>
+
+        <div class="invoice-items-box">
+          <div class="grid-2">
+            <div>
+              <label for="itemName">نام کالا یا خدمات</label>
+              <input type="text" id="itemName" placeholder="مثال: بسته کالا..." />
+            </div>
+            <div>
+              <label for="itemQty">تعداد / مقدار</label>
+              <input type="number" id="itemQty" class="num" value="1" min="0.01" step="any" />
+            </div>
+            <div>
+              <label for="itemPrice">فی (مبلغ واحد)</label>
+              <input type="number" id="itemPrice" class="num" placeholder="مبلغ واحد..." min="0" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="button" id="addLineItemBtn" class="btn btn-ghost" style="width:100%;">+ افزودن ردیف به فاکتور</button>
+            </div>
+          </div>
+
+          <div id="draftLinesList" style="margin-top:10px;"></div>
+          <div style="margin-top:10px; font-size:0.88rem; font-weight:700; color:var(--primary);">
+            مبلغ قابل پرداخت فاکتور: <span id="invTotalPreview" class="num">0</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="saveInvoiceBtn" class="btn btn-success">ثبت نهایی فاکتور در دفتر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحه ثبت سند مالی -->
+    <section id="view-voucher" class="view">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="vchKind">نوع سند</label>
+            <select id="vchKind">
+              <option value="دریافت">سند دریافت (ورود وجه)</option>
+              <option value="پرداخت">سند پرداخت (خروج وجه)</option>
+            </select>
+          </div>
+          <div>
+            <label for="vchTitle">شرح / طرف حساب سند</label>
+            <input type="text" id="vchTitle" placeholder="مثال: واریزی مشتری یا هزینه..." />
+          </div>
+          <div>
+            <label for="vchAmount">مبلغ سند</label>
+            <input type="number" id="vchAmount" class="num" placeholder="مبلغ..." min="1" />
+          </div>
+          <div>
+            <label for="vchRef">شماره پیگیری / چک (اختیاری)</label>
+            <input type="text" id="vchRef" class="ltr" placeholder="REF-..." />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="saveVoucherBtn" class="btn btn-primary">ثبت سند مالی</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحه دفتر اسناد و فاکتورها (جمع‌وجور با تب مشاهده) -->
+    <section id="view-ledger" class="view">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <input type="text" id="ledgerSearch" placeholder="جستجو در طرف حساب، شرح یا نوع..." />
+          </div>
+          <div style="display:flex; gap:8px; justify-content:flex-end;">
+            <select id="ledgerFilter" style="max-width:150px;">
+              <option value="all">همه اسناد</option>
+              <option value="فاکتور">فقط فاکتورها</option>
+              <option value="سند">فقط اسناد مالی</option>
+            </select>
+            <button type="button" id="clearLedgerBtn" class="btn btn-danger">پاک کردن دفتر</button>
+          </div>
+        </div>
+        <div id="ledgerList" class="compact-list"></div>
+      </div>
+    </section>
+
+    <!-- صفحه مشاهده جزئیات فاکتور یا سند -->
+    <section id="view-detail" class="view">
+      <div class="card">
+        <div id="ledgerDetailBox" class="detail-box"></div>
+        <div class="btn-row">
+          <button type="button" id="backToLedgerBtn" class="btn btn-ghost">بازگشت به دفتر</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- صفحه لایسنس و شناسه دستگاه -->
+    <section id="view-license" class="view">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="myDeviceId">شناسه دستگاه شما (Device ID)</label>
+            <input type="text" id="myDeviceId" class="ltr" readonly />
+          </div>
+          <div>
+            <label for="licenseInput">کد لایسنس دریافتی</label>
+            <input type="text" id="licenseInput" class="ltr" placeholder="VPCDR-V2...." />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" id="copyDeviceBtn" class="btn btn-ghost">کپی شناسه دستگاه</button>
+          <button type="button" id="activateLicBtn" class="btn btn-success">بررسی و فعال‌سازی لایسنس</button>
+          <button type="button" id="clearLicBtn" class="btn btn-danger">حذف لایسنس فعال</button>
+        </div>
+        <div id="licInfoBox" class="detail-box" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- صفحه پشتیبان‌گیری و بازیابی کامل دستیار -->
+    <section id="view-backup" class="view">
+      <div class="card">
+        <p style="margin-top:0; font-size:0.84rem; color:var(--muted);">
+          بکاپ کامل شامل تمام فاکتورها، اسناد مالی، یادداشت‌ها، لایسنس و شناسه دستگاه است. در صورت پاک شدن گوشی یا فایل، با فایل JSON یا متن بکاپ کاملاً بازمی‌گردد.
+        </p>
+        <div class="btn-row">
+          <button type="button" id="dlBackupBtn" class="btn btn-success">دانلود بکاپ کامل (.json)</button>
+          <button type="button" id="showBackupBtn" class="btn btn-ghost">نمایش متن بکاپ</button>
+          <label class="btn btn-primary" style="margin:0; cursor:pointer; display:inline-flex; align-items:center;">
+            انتخاب فایل بکاپ
+            <input type="file" id="backupFileInput" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label for="backupText">متن بکاپ (JSON)</label>
+          <textarea id="backupText" class="ltr" rows="5" placeholder="متن JSON بکاپ..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="restoreTextBtn" class="btn btn-success">بازیابی کامل از متن</button>
+          <button type="button" id="copyBackupBtn" class="btn btn-ghost">کپی متن بکاپ</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const VIEW_KEY = "vpcdr_dastyar_view_v1";
+      const STACK_KEY = "vpcdr_dastyar_stack_v1";
+      const DEV_KEY = "vpcdr_dastyar_dev_v1";
+      const LIC_KEY = "vpcdr_dastyar_lic_v1";
+      const ENTRIES_KEY = "vpcdr_dastyar_entries_v1";
+      const NOTES_KEY = "vpcdr_dastyar_notes_v1";
+
+      const TITLES = {
+        home: "پیشخوان و دفترچه",
+        invoice: "صدور فاکتور",
+        voucher: "ثبت سند مالی",
+        ledger: "دفتر اسناد و فاکتورها",
+        detail: "مشاهده جزئیات",
+        license: "لایسنس و دستگاه",
+        backup: "پشتیبان‌گیری و بازیابی"
+      };
+
+      let navStack = [];
+      let currentView = "home";
+      let draftLines = [];
+      let clearLedgerArmed = false;
+
+      function showBanner(msg, type = "info") {
+        const el = document.getElementById("globalBanner");
+        el.textContent = msg;
+        el.className = "banner show " + type;
+      }
+
+      function jalaliNow() {
+        try {
+          return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+            year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+          }).format(new Date());
+        } catch (_) {
+          return new Date().toISOString().slice(0, 16);
+        }
+      }
+
+      function fmtNum(n) {
+        const num = Number(n || 0);
+        return num.toLocaleString("en-US");
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getDeviceId() {
+        let id = localStorage.getItem(DEV_KEY);
+        if (!id) {
+          id = "DEV-" + Math.random().toString(16).slice(2, 10).toUpperCase() + "-VPCDR";
+          localStorage.setItem(DEV_KEY, id);
+        }
+        return id;
+      }
+
+      function getEntries() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(ENTRIES_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function setEntries(arr) {
+        localStorage.setItem(ENTRIES_KEY, JSON.stringify(arr));
+        refreshSummary();
+      }
+
+      function getNotes() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function setNotes(arr) {
+        localStorage.setItem(NOTES_KEY, JSON.stringify(arr));
+        renderNotes();
+      }
+
+      function getSavedLicense() {
+        try {
+          return JSON.parse(localStorage.getItem(LIC_KEY) || "null");
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function saveNavStack() {
+        try {
+          localStorage.setItem(STACK_KEY, JSON.stringify(navStack));
+        } catch (_) {}
+      }
+
+      function loadNavStack() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STACK_KEY) || "[]");
+          return Array.isArray(raw) ? raw.filter(v => TITLES[v] && v !== "detail") : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function parseSerialToken(serialStr) {
+        const clean = String(serialStr || "").trim();
+        const parts = clean.split(".");
+        if (parts.length !== 3 || parts[0] !== "VPCDR-V2") {
+          return { ok: false, reason: "ساختار کد لایسنس معتبر نیست." };
+        }
+        try {
+          const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+          const pad = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+          const data = JSON.parse(decodeURIComponent(escape(atob(pad))));
+          if (!data || !data.device) return { ok: false, reason: "اطلاعات لایسنس ناقص است." };
+          const isPerm = data.exp === "PERMANENT" || Number(data.days) >= 30000;
+          if (!isPerm && data.exp) {
+            const expTime = Date.parse(data.exp);
+            if (!isNaN(expTime) && Date.now() > expTime) {
+              return { ok: false, reason: "اعتبار لایسنس منقضی شده است." };
+            }
+          }
+          return { ok: true, data, isPerm, raw: clean };
+        } catch (_) {
+          return { ok: false, reason: "خواندن لایسنس ناموفق بود." };
+        }
+      }
+
+      function refreshLicenseUI() {
+        const badge = document.getElementById("licBadge");
+        const box = document.getElementById("licInfoBox");
+        const devId = getDeviceId();
+        document.getElementById("myDeviceId").value = devId;
+        document.getElementById("drawerDevId").textContent = devId;
+
+        const saved = getSavedLicense();
+        if (!saved || !saved.raw) {
+          badge.textContent = "لایسنس: ثبت نشده";
+          badge.className = "badge free-lic";
+          box.innerHTML = `<div class="detail-item"><span class="detail-label">وضعیت:</span><span>لایسنس فعالی ثبت نشده است</span></div>`;
+          return;
+        }
+        const check = parseSerialToken(saved.raw);
+        if (check.ok) {
+          const lbl = check.isPerm ? "دائمی" : `${check.data.days} روزه`;
+          badge.textContent = `لایسنس: ${lbl}`;
+          badge.className = "badge active-lic";
+          box.innerHTML = `
+            <div class="detail-item"><span class="detail-label">وضعیت:</span><strong style="color:#86efac;">فعال و معتبر</strong></div>
+            <div class="detail-item"><span class="detail-label">مشتری:</span><span>${escapeHtml(check.data.customer || "-")}</span></div>
+            <div class="detail-item"><span class="detail-label">شناسه دستگاه:</span><span class="ltr">${escapeHtml(check.data.device || "-")}</span></div>
+          `;
+        } else {
+          badge.textContent = "لایسنس: نامعتبر/منقضی";
+          badge.className = "badge free-lic";
+          box.innerHTML = `<div class="detail-item"><span class="detail-label">وضعیت:</span><span style="color:#fca5a5;">${escapeHtml(check.reason)}</span></div>`;
+        }
+      }
+
+      function refreshSummary() {
+        const entries = getEntries();
+        let income = 0;
+        let expense = 0;
+        for (const e of entries) {
+          const amt = Number(e.amount || 0);
+          if (e.flow === "in") income += amt;
+          else expense += amt;
+        }
+        const net = income - expense;
+        document.getElementById("statIncome").textContent = fmtNum(income);
+        document.getElementById("statExpense").textContent = fmtNum(expense);
+        document.getElementById("statBalance").textContent = fmtNum(net);
+      }
+
+      function renderNotes() {
+        const list = getNotes();
+        const box = document.getElementById("notesList");
+        box.innerHTML = "";
+        if (list.length === 0) {
+          box.innerHTML = '<div style="text-align:center; color:var(--muted); padding:10px; font-size:0.82rem;">یادداشتی ثبت نشده است.</div>';
+          return;
+        }
+        list.forEach((n, i) => {
+          const row = document.createElement("div");
+          row.className = "compact-row";
+          row.innerHTML = `
+            <div class="row-main">
+              <div class="row-title">${i + 1}. ${escapeHtml(n.title)}</div>
+              <div class="row-sub">${escapeHtml(n.desc || "")} • ${escapeHtml(n.dateFa || "")}</div>
+            </div>
+            <button type="button" class="btn btn-danger del-note-btn" data-id="${escapeHtml(n.id)}">حذف</button>
+          `;
+          box.appendChild(row);
+        });
+        box.querySelectorAll(".del-note-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-id");
+            setNotes(getNotes().filter(x => x.id !== id));
+          });
+        });
+      }
+
+      function calcInvoiceTotal() {
+        const sum = draftLines.reduce((acc, l) => acc + (Number(l.qty) * Number(l.price)), 0);
+        const disc = Number(document.getElementById("invDiscount").value || 0);
+        const total = Math.max(0, sum - disc);
+        document.getElementById("invTotalPreview").textContent = fmtNum(total);
+        return total;
+      }
+
+      function renderDraftLines() {
+        const box = document.getElementById("draftLinesList");
+        box.innerHTML = "";
+        if (draftLines.length === 0) {
+          box.innerHTML = '<div style="color:var(--muted); font-size:0.8rem;">هنوز ردیفی به فاکتور اضافه نشده است.</div>';
+          calcInvoiceTotal();
+          return;
+        }
+        draftLines.forEach((line, idx) => {
+          const row = document.createElement("div");
+          row.className = "mini-item";
+          const lineSum = Number(line.qty) * Number(line.price);
+          row.innerHTML = `
+            <span>${idx + 1}. <strong>${escapeHtml(line.name)}</strong> (${line.qty} × ${fmtNum(line.price)} = <strong>${fmtNum(lineSum)}</strong>)</span>
+            <button type="button" class="btn btn-danger rm-line-btn" data-idx="${idx}" style="padding:4px 9px; font-size:0.76rem;">حذف</button>
+          `;
+          box.appendChild(row);
+        });
+        box.querySelectorAll(".rm-line-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-idx"));
+            draftLines.splice(idx, 1);
+            renderDraftLines();
+          });
+        });
+        calcInvoiceTotal();
+      }
+
+      function renderLedger() {
+        const q = (document.getElementById("ledgerSearch").value || "").trim().toLowerCase();
+        const filterKind = document.getElementById("ledgerFilter").value;
+        const list = getEntries();
+        const box = document.getElementById("ledgerList");
+        box.innerHTML = "";
+
+        const filtered = list.filter(item => {
+          if (filterKind !== "all" && item.category !== filterKind) return false;
+          if (!q) return true;
+          return (
+            String(item.title || "").toLowerCase().includes(q) ||
+            String(item.subType || "").toLowerCase().includes(q) ||
+            String(item.note || "").toLowerCase().includes(q)
+          );
+        });
+
+        if (filtered.length === 0) {
+          box.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px; font-size:0.84rem;">سند یا فاکتوری ثبت نشده است.</div>';
+          return;
+        }
+
+        filtered.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "compact-row";
+          const sign = item.flow === "in" ? "+" : "-";
+          row.innerHTML = `
+            <div class="row-main">
+              <div class="row-title">${idx + 1}. ${escapeHtml(item.category)} ${escapeHtml(item.subType)} — ${escapeHtml(item.title)}</div>
+              <div class="row-sub">${sign}${fmtNum(item.amount)} • ${escapeHtml(item.dateFa || "")}</div>
+            </div>
+            <button type="button" class="btn btn-ghost view-entry-btn" data-id="${escapeHtml(item.id)}">مشاهده</button>
+          `;
+          box.appendChild(row);
+        });
+
+        box.querySelectorAll(".view-entry-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const rec = getEntries().find(r => r.id === btn.getAttribute("data-id"));
+            if (!rec) return;
+            let itemsHtml = "";
+            if (Array.isArray(rec.lines) && rec.lines.length > 0) {
+              itemsHtml = `<div class="detail-item" style="flex-direction:column; align-items:stretch;">
+                <span class="detail-label">اقلام فاکتور:</span>
+                ${rec.lines.map((l, i) => `<div style="font-size:0.82rem; margin-top:4px;">${i + 1}. ${escapeHtml(l.name)} — ${l.qty} × ${fmtNum(l.price)} = <strong>${fmtNum(l.qty * l.price)}</strong></div>`).join("")}
+              </div>`;
+            }
+            document.getElementById("ledgerDetailBox").innerHTML = `
+              <div class="detail-item"><span class="detail-label">نوع ثبت:</span><strong>${escapeHtml(rec.category)} (${escapeHtml(rec.subType)})</strong></div>
+              <div class="detail-item"><span class="detail-label">عنوان / طرف حساب:</span><strong>${escapeHtml(rec.title)}</strong></div>
+              <div class="detail-item"><span class="detail-label">مبلغ نهایی:</span><strong style="color:var(--primary);">${fmtNum(rec.amount)}</strong></div>
+              <div class="detail-item"><span class="detail-label">تاریخ ثبت:</span><span>${escapeHtml(rec.dateFa || "-")}</span></div>
+              <div class="detail-item"><span class="detail-label">توضیح / پیگیری:</span><span>${escapeHtml(rec.note || "-")}</span></div>
+              ${itemsHtml}
+            `;
+            navigateTo("detail", false, false);
+          });
+        });
+      }
+
+      // ناوبری پایدار با حفظ صفحه و پشته بازگشت هنگام رفرش
+      function navigateTo(viewName, pushStack = true, saveView = true) {
+        if (!TITLES[viewName]) viewName = "home";
+        if (pushStack && currentView !== viewName && currentView !== "detail") {
+          navStack.push(currentView);
+          saveNavStack();
+        }
+        currentView = viewName;
+        if (saveView) {
+          localStorage.setItem(VIEW_KEY, viewName);
+        }
+
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        const target = document.getElementById("view-" + viewName);
+        if (target) target.classList.add("active");
+
+        document.querySelectorAll(".nav-item").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-target") === viewName);
+        });
+
+        document.getElementById("pageHeading").textContent = TITLES[viewName];
+        closeDrawer();
+
+        if (viewName === "home") { refreshSummary(); renderNotes(); }
+        if (viewName === "invoice") renderDraftLines();
+        if (viewName === "ledger") renderLedger();
+        if (viewName === "license") refreshLicenseUI();
+      }
+
+      function goBack() {
+        if (currentView === "detail") {
+          navigateTo("ledger", false, true);
+          return;
+        }
+        while (navStack.length > 0) {
+          const prev = navStack.pop();
+          saveNavStack();
+          if (prev && prev !== currentView && TITLES[prev]) {
+            navigateTo(prev, false, true);
+            return;
+          }
+        }
+        navigateTo("home", false, true);
+      }
+
+      function openDrawer() {
+        document.getElementById("drawer").classList.add("open");
+        document.getElementById("drawerBackdrop").classList.add("open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      }
+
+      function copyText(text, okMsg) {
+        if (!text) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showBanner(okMsg, "ok")).catch(() => fallbackCopy(text, okMsg));
+        } else {
+          fallbackCopy(text, okMsg);
+        }
+      }
+
+      function fallbackCopy(text, okMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showBanner(okMsg, "ok");
+      }
+
+      // رویدادهای منو و ناوبری
+      document.getElementById("menuBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+      document.getElementById("backBtn").addEventListener("click", goBack);
+      document.getElementById("homeBtn").addEventListener("click", () => navigateTo("home"));
+      document.getElementById("goInvoiceBtn").addEventListener("click", () => navigateTo("invoice"));
+      document.getElementById("goVoucherBtn").addEventListener("click", () => navigateTo("voucher"));
+      document.getElementById("goLedgerBtn").addEventListener("click", () => navigateTo("ledger"));
+      document.getElementById("goBackupBtn").addEventListener("click", () => navigateTo("backup"));
+      document.getElementById("backToLedgerBtn").addEventListener("click", () => navigateTo("ledger", false, true));
+
+      document.querySelectorAll(".nav-item[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-target")));
+      });
+
+      // یادداشت‌ها
+      document.getElementById("addNoteBtn").addEventListener("click", () => {
+        const title = document.getElementById("noteTitle").value.trim();
+        const desc = document.getElementById("noteDesc").value.trim();
+        if (!title) {
+          showBanner("عنوان یادداشت را وارد کنید.", "err");
+          return;
+        }
+        const notes = getNotes();
+        notes.unshift({ id: "NT-" + Date.now(), title, desc, dateFa: jalaliNow() });
+        setNotes(notes);
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteDesc").value = "";
+        showBanner("یادداشت ثبت شد.", "ok");
+      });
+
+      // فاکتور
+      document.getElementById("addLineItemBtn").addEventListener("click", () => {
+        const name = document.getElementById("itemName").value.trim();
+        const qty = Number(document.getElementById("itemQty").value || 0);
+        const price = Number(document.getElementById("itemPrice").value || 0);
+        if (!name || qty <= 0 || price < 0) {
+          showBanner("نام کالا، تعداد و مبلغ را به‌درستی وارد کنید.", "err");
+          return;
+        }
+        draftLines.push({ name, qty, price });
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemQty").value = "1";
+        document.getElementById("itemPrice").value = "";
+        renderDraftLines();
+      });
+
+      document.getElementById("invDiscount").addEventListener("input", calcInvoiceTotal);
+
+      document.getElementById("saveInvoiceBtn").addEventListener("click", () => {
+        const invType = document.getElementById("invType").value;
+        const party = document.getElementById("invParty").value.trim();
+        const note = document.getElementById("invNote").value.trim();
+        const total = calcInvoiceTotal();
+        if (!party) {
+          showBanner("نام طرف حساب / مشتری را وارد کنید.", "err");
+          return;
+        }
+        if (draftLines.length === 0 && total <= 0) {
+          showBanner("حداقل یک ردیف کالا یا مبلغ وارد کنید.", "err");
+          return;
+        }
+        const entries = getEntries();
+        entries.unshift({
+          id: "INV-" + Date.now(),
+          category: "فاکتور",
+          subType: invType,
+          flow: invType === "فروش" ? "in" : "out",
+          title: party,
+          amount: total,
+          note,
+          lines: draftLines.slice(),
+          dateFa: jalaliNow()
+        });
+        setEntries(entries);
+        draftLines = [];
+        document.getElementById("invParty").value = "";
+        document.getElementById("invDiscount").value = "0";
+        document.getElementById("invNote").value = "";
+        renderDraftLines();
+        showBanner("فاکتور در دفتر ثبت شد.", "ok");
+      });
+
+      // سند مالی
+      document.getElementById("saveVoucherBtn").addEventListener("click", () => {
+        const kind = document.getElementById("vchKind").value;
+        const title = document.getElementById("vchTitle").value.trim();
+        const amount = Number(document.getElementById("vchAmount").value || 0);
+        const ref = document.getElementById("vchRef").value.trim();
+        if (!title || amount <= 0) {
+          showBanner("شرح سند و مبلغ معتبر را وارد کنید.", "err");
+          return;
+        }
+        const entries = getEntries();
+        entries.unshift({
+          id: "VCH-" + Date.now(),
+          category: "سند",
+          subType: kind,
+          flow: kind === "دریافت" ? "in" : "out",
+          title,
+          amount,
+          note: ref ? `پیگیری: ${ref}` : "",
+          dateFa: jalaliNow()
+        });
+        setEntries(entries);
+        document.getElementById("vchTitle").value = "";
+        document.getElementById("vchAmount").value = "";
+        document.getElementById("vchRef").value = "";
+        showBanner("سند مالی ثبت شد.", "ok");
+      });
+
+      // دفتر
+      document.getElementById("ledgerSearch").addEventListener("input", renderLedger);
+      document.getElementById("ledgerFilter").addEventListener("change", renderLedger);
+
+      document.getElementById("clearLedgerBtn").addEventListener("click", (e) => {
+        if (!clearLedgerArmed) {
+          clearLedgerArmed = true;
+          e.target.textContent = "تأیید حذف دفتر؟";
+          showBanner("برای پاک کردن کل اسناد و فاکتورها، دوباره بزنید.", "info");
+          setTimeout(() => {
+            clearLedgerArmed = false;
+            e.target.textContent = "پاک کردن دفتر";
+          }, 5000);
+          return;
+        }
+        clearLedgerArmed = false;
+        e.target.textContent = "پاک کردن دفتر";
+        setEntries([]);
+        renderLedger();
+        showBanner("دفتر پاک شد.", "ok");
+      });
+
+      // لایسنس
+      document.getElementById("copyDeviceBtn").addEventListener("click", () => {
+        copyText(document.getElementById("myDeviceId").value, "شناسه دستگاه کپی شد.");
+      });
+
+      document.getElementById("activateLicBtn").addEventListener("click", () => {
+        const raw = document.getElementById("licenseInput").value.trim();
+        const parsed = parseSerialToken(raw);
+        if (!parsed.ok) {
+          showBanner(parsed.reason, "err");
+          return;
+        }
+        localStorage.setItem(LIC_KEY, JSON.stringify({ raw: parsed.raw, savedAt: new Date().toISOString() }));
+        document.getElementById("licenseInput").value = "";
+        refreshLicenseUI();
+        showBanner("لایسنس با موفقیت فعال شد.", "ok");
+      });
+
+      document.getElementById("clearLicBtn").addEventListener("click", () => {
+        localStorage.removeItem(LIC_KEY);
+        refreshLicenseUI();
+        showBanner("لایسنس فعال حذف شد.", "info");
+      });
+
+      // بکاپ و بازیابی کامل دستیار VPCDR
+      function buildDastyarBackup() {
+        return {
+          app: "VPCDR_DASTYAR_ACCOUNTING",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          deviceId: getDeviceId(),
+          license: getSavedLicense(),
+          entries: getEntries(),
+          notes: getNotes()
+        };
+      }
+
+      function applyDastyarBackup(obj) {
+        if (!obj || typeof obj !== "object") {
+          throw new Error("فایل یا متن بکاپ نامعتبر است.");
+        }
+        if (obj.deviceId && typeof obj.deviceId === "string") {
+          localStorage.setItem(DEV_KEY, obj.deviceId.trim());
+        }
+        if (obj.license && obj.license.raw) {
+          localStorage.setItem(LIC_KEY, JSON.stringify(obj.license));
+        }
+        if (Array.isArray(obj.entries)) {
+          setEntries(obj.entries);
+        }
+        if (Array.isArray(obj.notes)) {
+          setNotes(obj.notes);
+        }
+        refreshLicenseUI();
+        refreshSummary();
+        renderNotes();
+        if (currentView === "ledger") renderLedger();
+        showBanner("تمام اطلاعات دستیار VPCDR با موفقیت بازیابی شد.", "ok");
+      }
+
+      document.getElementById("dlBackupBtn").addEventListener("click", () => {
+        const json = JSON.stringify(buildDastyarBackup(), null, 2);
+        const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `dastyar-vpcdr-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        document.getElementById("backupText").value = json;
+        showBanner("فایل بکاپ دستیار VPCDR دانلود شد.", "ok");
+      });
+
+      document.getElementById("showBackupBtn").addEventListener("click", () => {
+        document.getElementById("backupText").value = JSON.stringify(buildDastyarBackup(), null, 2);
+        showBanner("متن بکاپ در کادر نمایش داده شد.", "info");
+      });
+
+      document.getElementById("copyBackupBtn").addEventListener("click", () => {
+        const txt = document.getElementById("backupText").value.trim() || JSON.stringify(buildDastyarBackup(), null, 2);
+        copyText(txt, "متن بکاپ کپی شد.");
+      });
+
+      document.getElementById("backupFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ""));
+            document.getElementById("backupText").value = JSON.stringify(parsed, null, 2);
+            applyDastyarBackup(parsed);
+          } catch (err) {
+            showBanner("خطا در بکاپ: " + (err.message || "نامعتبر"), "err");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("restoreTextBtn").addEventListener("click", () => {
+        const raw = document.getElementById("backupText").value.trim();
+        if (!raw) {
+          showBanner("متن JSON بکاپ را وارد کنید.", "err");
+          return;
+        }
+        try {
+          applyDastyarBackup(JSON.parse(raw));
+        } catch (err) {
+          showBanner("متن بکاپ معتبر نیست.", "err");
+        }
+      });
+
+      // راه‌اندازی اولیه با حفظ صفحه فعلی و پشته بازگشت هنگام رفرش
+      navStack = loadNavStack();
+      getDeviceId();
+      refreshSummary();
+      renderNotes();
+      refreshLicenseUI();
+      const savedView = localStorage.getItem(VIEW_KEY) || "home";
+      navigateTo(savedView === "detail" ? "ledger" : savedView, false, true);
+    })();
+  </script>
+</body>
+</html>
