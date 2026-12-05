@@ -2,1677 +2,859 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>دستیار و حسابدار VPCDR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VPCDR — سامانه مدیریت و لایسنس</title>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --surface2: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --primary: #0d9488;
-      --primary-dark: #0f766e;
-      --accent: #0284c7;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --warn: #d97706;
-      --border: #e2e8f0;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-    }
-    body.dark {
-      --bg: #0b1120;
+      --bg: #0f172a;
       --surface: #1e293b;
-      --surface2: #0f172a;
+      --surface-2: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --primary: #14b8a6;
-      --primary-dark: #0d9488;
-      --accent: #38bdf8;
-      --success: #22c55e;
-      --danger: #ef4444;
-      --warn: #f59e0b;
       --border: #334155;
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --primary: #38bdf8;
+      --primary-ink: #041c2c;
+      --success: #22c55e;
+      --success-ink: #052e16;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
     }
-    * { box-sizing: border-box; font-family: Tahoma, Vazirmatn, sans-serif; -webkit-tap-highlight-color: transparent; }
+
+    * { box-sizing: border-box; }
+
     body {
-      margin: 0; background: var(--bg); color: var(--text);
-      padding-bottom: 86px; max-width: 720px; margin-inline: auto;
-      transition: background 0.2s, color 0.2s;
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
     }
-    /* Top App Bar */
+
+    .app-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
     .topbar {
-      position: sticky; top: 0; z-index: 40;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 12px 14px; display: flex; justify-content: space-between; align-items: center;
-      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      margin-bottom: 14px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; }
-    .brand-logo {
-      width: 34px; height: 34px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; font-weight: bold; display: flex; align-items: center; justify-content: center;
-      font-size: 13px;
-    }
-    .brand-title { font-size: 15px; font-weight: bold; }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-    .lic-pill {
-      font-size: 11px; padding: 4px 9px; border-radius: 99px; font-weight: bold; cursor: pointer;
-    }
-    .lic-active { background: #16a34a20; color: var(--success); border: 1px solid #16a34a44; }
-    .lic-trial { background: #d9770620; color: var(--warn); border: 1px solid #d9770644; }
 
-    /* Pages */
-    .page { display: none; padding: 14px; animation: fadeIn 0.18s ease; }
-    .page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0.4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .topbar-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
 
-    /* Cards & Grids */
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 15px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
-    }
-    .card-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 10px;
-    }
-    .card-title { font-size: 14px; font-weight: bold; display: flex; align-items: center; gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-box {
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px; text-align: center;
-    }
-    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
-    .stat-val { font-size: 14px; font-weight: bold; }
-    .c-green { color: var(--success); }
-    .c-red { color: var(--danger); }
-    .c-warn { color: var(--warn); }
-    .c-accent { color: var(--accent); }
-
-    /* Date Banner */
-    .date-banner {
-      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
-      color: #fff; border-radius: 16px; padding: 14px; margin-bottom: 12px;
-    }
-    .date-main { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
-    .date-subs { display: flex; justify-content: space-between; font-size: 11px; opacity: 0.92; }
-
-    /* Forms & Inputs */
-    label { display: block; font-size: 12px; color: var(--muted); margin: 8px 0 4px; }
-    input, select, textarea {
-      width: 100%; background: var(--surface2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 11px; font-size: 13px; outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    .btn {
-      border: none; border-radius: 10px; padding: 10px 14px; font-size: 13px;
-      font-weight: bold; cursor: pointer; display: inline-flex; align-items: center;
-      justify-content: center; gap: 6px; transition: 0.15s;
-    }
-    .btn-block { width: 100%; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:active { background: var(--primary-dark); }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-danger { background: #dc262618; color: var(--danger); border: 1px solid #dc262644; }
-    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 8px; }
-
-    /* Sub-tabs */
-    .subtabs {
-      display: flex; gap: 6px; background: var(--surface); padding: 5px;
-      border-radius: 12px; border: 1px solid var(--border); margin-bottom: 12px;
-    }
-    .subtab {
-      flex: 1; text-align: center; padding: 8px 4px; font-size: 12px; font-weight: bold;
-      border-radius: 9px; cursor: pointer; color: var(--muted);
-    }
-    .subtab.active { background: var(--primary); color: #fff; }
-
-    /* Lists */
-    .list-item {
-      background: var(--surface2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 11px; margin-bottom: 8px;
-    }
-    .list-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .list-title { font-size: 13px; font-weight: bold; }
-    .list-meta { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
     .badge {
-      font-size: 10px; padding: 2px 7px; border-radius: 99px; font-weight: bold; white-space: nowrap;
-    }
-    .b-green { background: #16a34a20; color: var(--success); }
-    .b-red { background: #dc262620; color: var(--danger); }
-    .b-warn { background: #d9770620; color: var(--warn); }
-    .b-blue { background: #0284c720; color: var(--accent); }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; max-width: 720px; margin-inline: auto;
-      background: var(--surface); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: 1fr 1fr 56px 1fr 1fr; align-items: center;
-      height: 64px; z-index: 50; box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
-    }
-    .nav-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-size: 11px; color: var(--muted); cursor: pointer; gap: 3px; height: 100%;
-    }
-    .nav-btn.active { color: var(--primary); font-weight: bold; }
-    .nav-icon { font-size: 18px; }
-    .fab-wrap { display: flex; justify-content: center; }
-    .fab {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff; font-size: 24px; border: none; cursor: pointer;
-      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.45);
-      display: flex; align-items: center; justify-content: center; margin-top: -16px;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65);
-      display: none; align-items: flex-end; justify-content: center; z-index: 100;
+    .badge.active-lic {
+      border-color: rgba(34, 197, 94, 0.45);
+      color: #86efac;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-sheet {
-      background: var(--surface); width: 100%; max-width: 720px;
-      border-radius: 20px 20px 0 0; padding: 16px; max-height: 90vh; overflow-y: auto;
-      animation: slideUp 0.2s ease;
+
+    .badge.free-lic {
+      border-color: rgba(245, 158, 94, 0.45);
+      color: #fcd34d;
     }
-    @keyframes slideUp { from { transform: translateY(40px); } to { transform: none; } }
-    .modal-head {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 10px;
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
     }
-    .invoice-row {
-      display: grid; grid-template-columns: 2fr 1fr 1.3fr 32px; gap: 6px; margin-bottom: 6px; align-items: center;
+
+    .icon-btn:hover { border-color: var(--primary); }
+
+    /* منوی همبرگری */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.65);
+      display: none;
+      z-index: 40;
     }
-    .toast {
-      position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
-      font-size: 12px; z-index: 200; display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+    .drawer-backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -280px;
+      width: 270px;
+      height: 100%;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 18px 14px;
+      z-index: 50;
+      transition: right 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .empty-state { text-align: center; color: var(--muted); font-size: 12px; padding: 18px 8px; }
+
+    .drawer.open { right: 0; }
+
+    .drawer-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .nav-item.active, .nav-item:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--primary);
+    }
+
+    .page-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .page-heading {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .ltr {
+      direction: ltr;
+      text-align: left;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    button.btn {
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: var(--primary-ink); }
+    .btn-success { background: var(--success); color: var(--success-ink); }
+    .btn-ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-danger { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+
+    .banner {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .banner.show { display: block; }
+    .banner.ok { background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.4); color: #bbf7d0; }
+    .banner.err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); color: #fecaca; }
+    .banner.info { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd; }
+
+    /* لیست جمع‌وجور با دکمه مشاهده */
+    .compact-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .compact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .row-main { min-width: 0; flex: 1; }
+    .row-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .row-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .detail-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .detail-item {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.84rem;
+    }
+
+    .detail-item:last-child { border-bottom: none; }
+    .detail-label { color: var(--muted); }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">VP</div>
-      <div>
-        <div class="brand-title" id="shopTitleHeader">دستیار و حسابدار VPCDR</div>
-        <div class="brand-sub">نسخه یکپارچه آفلاین و ابری ۲.۰</div>
-      </div>
-    </div>
-    <div id="licenseBadge" class="lic-pill lic-trial" onclick="switchTab('settings')">نسخه آزمایشی</div>
-  </header>
+  <!-- منوی همبرگری -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer">
+    <div class="drawer-title">منوی برنامه VPCDR</div>
+    <button type="button" class="nav-item active" data-target="home">صفحه اصلی</button>
+    <button type="button" class="nav-item" data-target="records">ثبت و لیست موارد</button>
+    <button type="button" class="nav-item" data-target="license">فعال‌سازی لایسنس</button>
+    <button type="button" class="nav-item" data-target="backup">پشتیبان‌گیری و بازیابی</button>
+  </aside>
 
-  <div class="toast" id="toast"></div>
-
-  <!-- ==================== PAGE 1: DASHBOARD ==================== -->
-  <main id="page-home" class="page active">
-    <div class="date-banner">
-      <div class="date-main" id="todayJalali">در حال بارگذاری تاریخ...</div>
-      <div class="date-subs">
-        <span id="todayGregorian"></span>
-        <span id="todayHijri"></span>
+  <div class="app-shell">
+    <!-- بدون قفل ورود قبلی -->
+    <header class="topbar">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" id="menuBtn" class="icon-btn" aria-label="منو">☰ منو</button>
+        <h1 class="topbar-title">VPCDR</h1>
       </div>
-    </div>
+      <span id="licBadge" class="badge free-lic">وضعیت: بررسی...</span>
+    </header>
 
-    <!-- Financial Summary -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">📊 خلاصه وضعیت مالی</span>
-        <button class="btn btn-outline btn-sm" onclick="switchTab('accounting')">مشاهده جزئیات</button>
-      </div>
-      <div class="grid-3">
-        <div class="stat-box">
-          <div class="stat-label">طلب از مشتریان</div>
-          <div class="stat-val c-green" id="dashReceivable">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">بدهی به دیگران</div>
-          <div class="stat-val c-red" id="dashPayable">0</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">تراز نقدی کل</div>
-          <div class="stat-val c-accent" id="dashCash">0</div>
-        </div>
+    <div class="page-bar">
+      <h2 id="pageHeading" class="page-heading">صفحه اصلی</h2>
+      <div class="nav-actions">
+        <button type="button" id="backBtn" class="icon-btn">← بازگشت به عقب</button>
+        <button type="button" id="homeBtn" class="icon-btn">⌂ صفحه اصلی</button>
       </div>
     </div>
 
-    <!-- Due Checks & Installments Alert -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">🔔 چک‌ها و اقساط در جریان / نزدیک</span>
-        <button class="btn btn-outline btn-sm" onclick="openModal('modal-check')">+ ثبت چک/قسط</button>
-      </div>
-      <div id="dashChecksList"></div>
-    </div>
+    <div id="globalBanner" class="banner"></div>
 
-    <!-- Today Reminders -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">⏰ یادآورها و کارهای روزانه</span>
-        <button class="btn btn-outline btn-sm" onclick="openModal('modal-reminder')">+ یادآور</button>
-      </div>
-      <div id="dashRemindersList"></div>
-    </div>
-  </main>
-
-  <!-- ==================== PAGE 2: ASSISTANT (REMINDERS, NOTES, CHECKS) ==================== -->
-  <main id="page-assistant" class="page">
-    <div class="subtabs">
-      <div class="subtab active" id="sub-ast-rem" onclick="switchSubTab('ast', 'rem')">یادآورها</div>
-      <div class="subtab" id="sub-ast-chk" onclick="switchSubTab('ast', 'chk')">دفترچه چک و اقساط</div>
-      <div class="subtab" id="sub-ast-note" onclick="switchSubTab('ast', 'note')">یادداشت‌ها</div>
-    </div>
-
-    <!-- Reminders Tab -->
-    <div id="ast-panel-rem">
+    <!-- صفحه اصلی -->
+    <section id="view-home" class="view active">
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">📅 لیست یادآورهای هوشمند</span>
-          <button class="btn btn-primary btn-sm" onclick="openModal('modal-reminder')">+ یادآور جدید</button>
-        </div>
-        <div id="remindersList"></div>
-      </div>
-    </div>
+        <p style="margin-top:0; font-size:0.88rem; color:var(--muted);">
+          محیط کاری ساده و سریع VPCDR. با رفرش کردن صفحه، در همین صفحه باقی می‌مانید و اطلاعات شما حفظ می‌شود.
+        </p>
 
-    <!-- Checks & Installments Tab -->
-    <div id="ast-panel-chk" style="display:none;">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">💳 مدیریت چک‌ها و اقساط</span>
-          <button class="btn btn-primary btn-sm" onclick="openModal('modal-check')">+ ثبت چک یا قسط</button>
-        </div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div class="stat-box">
-            <div class="stat-label">چک‌های دریافتی در جریان</div>
-            <div class="stat-val c-green" id="sumCheckIn">0</div>
+        <div class="grid-2">
+          <div>
+            <label for="quickTitle">عنوان / نام مورد جدید</label>
+            <input type="text" id="quickTitle" placeholder="مثال: یادداشت یا سفارش..." />
           </div>
-          <div class="stat-box">
-            <div class="stat-label">چک و اقساط پرداختی</div>
-            <div class="stat-val c-red" id="sumCheckOut">0</div>
+          <div>
+            <label for="quickInfo">توضیح کوتاه / کد</label>
+            <input type="text" id="quickInfo" placeholder="توضیح مختصر..." />
           </div>
         </div>
-        <div id="checksList"></div>
-      </div>
-    </div>
 
-    <!-- Notes Tab -->
-    <div id="ast-panel-note" style="display:none;">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">📝 یادداشت‌های سریع</span>
-          <button class="btn btn-primary btn-sm" onclick="openModal('modal-note')">+ یادداشت جدید</button>
+        <div class="btn-row">
+          <button type="button" id="quickAddBtn" class="btn btn-primary">ثبت سریع مورد</button>
+          <button type="button" id="goRecordsBtn" class="btn btn-ghost">مشاهده لیست موارد</button>
+          <button type="button" id="goLicenseBtn" class="btn btn-ghost">مدیریت لایسنس</button>
         </div>
-        <input type="text" id="noteSearch" placeholder="جستجو در یادداشت‌ها..." oninput="renderAll()" style="margin-bottom:10px;" />
-        <div id="notesList"></div>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <!-- ==================== PAGE 3: ACCOUNTING & INVOICES ==================== -->
-  <main id="page-accounting" class="page">
-    <div class="subtabs">
-      <div class="subtab active" id="sub-acc-trx" onclick="switchSubTab('acc', 'trx')">فاکتور و دخل‌خرج</div>
-      <div class="subtab" id="sub-acc-cnt" onclick="switchSubTab('acc', 'cnt')">طرف‌حساب‌ها</div>
-      <div class="subtab" id="sub-acc-rep" onclick="switchSubTab('acc', 'rep')">گزارش بازار</div>
-    </div>
-
-    <!-- Transactions & Invoices -->
-    <div id="acc-panel-trx">
-      <div class="grid-2" style="margin-bottom:12px;">
-        <button class="btn btn-primary" onclick="openInvoiceModal()">🧾 صدور فاکتور فروش</button>
-        <button class="btn btn-outline" style="background:var(--surface);" onclick="openModal('modal-trx')">💸 ثبت دریافت / پرداخت</button>
-      </div>
+    <!-- صفحه لیست جمع‌وجور -->
+    <section id="view-records" class="view">
       <div class="card">
-        <div class="card-header">
-          <span class="card-title">📋 گردش حساب و فاکتورهای اخیر</span>
-        </div>
-        <div id="transactionsList"></div>
-      </div>
-    </div>
-
-    <!-- Contacts / Ledger -->
-    <div id="acc-panel-cnt" style="display:none;">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">👥 دفتر حساب مشتریان و همکاران</span>
-          <button class="btn btn-primary btn-sm" onclick="openModal('modal-contact')">+ طرف‌حساب جدید</button>
-        </div>
-        <input type="text" id="contactSearch" placeholder="جستجوی نام یا شماره تماس..." oninput="renderAll()" style="margin-bottom:10px;" />
-        <div id="contactsList"></div>
-      </div>
-    </div>
-
-    <!-- Market Report -->
-    <div id="acc-panel-rep" style="display:none;">
-      <div class="card">
-        <div class="card-header"><span class="card-title">📈 خلاصه عملکرد مالی</span></div>
-        <div class="grid-2" style="margin-bottom:10px;">
-          <div class="stat-box">
-            <div class="stat-label">کل دریافتی‌ها (فروش/وصول)</div>
-            <div class="stat-val c-green" id="repTotalIn">0</div>
+        <div class="grid-2">
+          <div>
+            <input type="text" id="recSearch" placeholder="جستجو در لیست..." />
           </div>
-          <div class="stat-box">
-            <div class="stat-label">کل پرداختی‌ها و هزینه‌ها</div>
-            <div class="stat-val c-red" id="repTotalOut">0</div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" id="clearRecBtn" class="btn btn-danger">پاک کردن لیست</button>
           </div>
         </div>
-        <div class="card-title" style="margin:12px 0 8px;">🏆 بیشترین طلب از مشتریان (بدهکاران به ما)</div>
-        <div id="topDebtorsList"></div>
+        <div id="recordsList" class="compact-list"></div>
       </div>
-    </div>
-  </main>
+    </section>
 
-  <!-- ==================== PAGE 4: SETTINGS, LICENSE & BACKUP ==================== -->
-  <main id="page-settings" class="page">
-    <!-- License Card -->
-    <div class="card" style="border-color: var(--primary);">
-      <div class="card-header">
-        <span class="card-title">🔐 وضعیت قفل و فعال‌سازی برنامه</span>
-        <span id="licStatusTag" class="badge b-warn">آزمایشی</span>
-      </div>
-      <div style="font-size:12px; line-height:1.8; background:var(--surface2); padding:10px; border-radius:10px; border:1px solid var(--border);">
-        <div>شناسه نصب این دستگاه (Install ID):</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; margin:4px 0 8px;">
-          <b id="installIdDisplay" dir="ltr" style="font-size:15px; color:var(--accent); letter-spacing:1px;"></b>
-          <button class="btn btn-outline btn-sm" onclick="copyInstallId()">📋 کپی شناسه</button>
-        </div>
-        <div id="licDetailsText" style="color:var(--muted);"></div>
-      </div>
-
-      <label>وارد کردن کد لایسنس دریافتی (VPCDR2...)</label>
-      <textarea id="licenseInputBox" rows="3" dir="ltr" placeholder="کد لایسنس امضاشده را اینجا بچسبانید..."></textarea>
-      <button class="btn btn-primary btn-block" style="margin-top:8px;" onclick="activateLicenseFromInput()">✅ بررسی و فعال‌سازی لایسنس</button>
-    </div>
-
-    <!-- Shop & Appearance Settings -->
-    <div class="card">
-      <div class="card-header"><span class="card-title">🏪 مشخصات کسب‌وکار و ظاهر</span></div>
-      <label>نام فروشگاه یا کسب‌وکار (در بالای برنامه و فاکتور)</label>
-      <input type="text" id="setShopName" placeholder="مثلاً: فروشگاه بزرگ درگز" />
-      <label>شماره تماس و آدرس (برای پایین فاکتور)</label>
-      <input type="text" id="setShopInfo" placeholder="مثلاً: تلفن 0915... - خیابان اصلی" />
-      <div class="grid-2" style="margin-top:10px;">
-        <button class="btn btn-primary" onclick="saveShopSettings()">💾 ذخیره مشخصات</button>
-        <button class="btn btn-outline" onclick="toggleTheme()">🌓 تغییر تم روشن/تیره</button>
-      </div>
-    </div>
-
-    <!-- Backup & Smart Merge (Stage 3 Offline/Multi-device) -->
-    <div class="card">
-      <div class="card-header"><span class="card-title">🔄 پشتیبان‌گیری و ادغام هوشمند چنددستگاهه</span></div>
-      <p style="font-size:12px; color:var(--muted); line-height:1.6; margin-top:0;">
-        برای انتقال اطلاعات بین دو گوشی یا نگهداری فایل پشتیبان، از گزینه خروجی JSON استفاده کنید. هنگام بازیابی، سیستم به‌طور هوشمند داده‌های جدید را بدون پاک کردن اطلاعات قبلی ادغام می‌کند.
-      </p>
-      <div class="grid-2">
-        <button class="btn btn-primary" onclick="exportBackupJson()">⬇️ دانلود فایل پشتیبان</button>
-        <button class="btn btn-outline" onclick="document.getElementById('backupFileInput').click()">⬆️ بازیابی / ادغام فایل</button>
-      </div>
-      <input type="file" id="backupFileInput" accept=".json" style="display:none;" onchange="handleBackupFile(event)" />
-    </div>
-
-    <!-- Optional Supabase Cloud Sync (Stage 3 Cloud Ready) -->
-    <div class="card">
-      <div class="card-header"><span class="card-title">☁️ همگام‌سازی ابری اختیاری (Supabase)</span></div>
-      <p style="font-size:11px; color:var(--muted); margin-top:0; line-height:1.6;">
-        اگر پروژه Supabase دارید، آدرس و کلید عمومی (Anon Key) و کد مشترک کسب‌وکار را وارد کنید تا داده‌ها بین گوشی‌ها همگام شوند. (بدون اینترنت نیز برنامه کاملاً کار می‌کند).
-      </p>
-      <label>Supabase Project URL</label>
-      <input type="text" id="sbUrl" dir="ltr" placeholder="https://xyz.supabase.co" />
-      <label>Supabase Anon Key</label>
-      <input type="text" id="sbKey" dir="ltr" placeholder="eyJhbGci..." />
-      <label>شناسه فضای کاری مشترک (Workspace ID)</label>
-      <input type="text" id="sbWorkspace" dir="ltr" placeholder="مثلاً: store-01" />
-      <div class="grid-2" style="margin-top:10px;">
-        <button class="btn btn-outline" onclick="saveCloudConfig()">ذخیره تنظیمات ابری</button>
-        <button class="btn btn-primary" onclick="syncWithSupabase()">🔄 همگام‌سازی الان</button>
-      </div>
-    </div>
-  </main>
-
-  <!-- ==================== BOTTOM NAVIGATION ==================== -->
-  <nav class="bottom-nav">
-    <div class="nav-btn active" id="nav-home" onclick="switchTab('home')">
-      <span class="nav-icon">🏠</span><span>پیشخوان</span>
-    </div>
-    <div class="nav-btn" id="nav-assistant" onclick="switchTab('assistant')">
-      <span class="nav-icon">📅</span><span>دستیار</span>
-    </div>
-    <div class="fab-wrap">
-      <button class="fab" onclick="openModal('modal-quick')">+</button>
-    </div>
-    <div class="nav-btn" id="nav-accounting" onclick="switchTab('accounting')">
-      <span class="nav-icon">💰</span><span>حسابدار</span>
-    </div>
-    <div class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
-      <span class="nav-icon">⚙️</span><span>تنظیمات</span>
-    </div>
-  </nav>
-
-  <!-- ==================== MODALS ==================== -->
-  <!-- Quick Action Modal -->
-  <div class="modal-backdrop" id="modal-quick" onclick="closeBackdrop(event, 'modal-quick')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>⚡ ثبت سریع</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-quick')">بستن</button>
-      </div>
-      <div class="grid-2">
-        <button class="btn btn-primary" onclick="closeModal('modal-quick'); openInvoiceModal();">🧾 فاکتور فروش جدید</button>
-        <button class="btn btn-outline" onclick="closeModal('modal-quick'); openModal('modal-trx');">💸 دریافت / پرداخت نقدی</button>
-        <button class="btn btn-outline" onclick="closeModal('modal-quick'); openModal('modal-check');">💳 ثبت چک یا قسط</button>
-        <button class="btn btn-outline" onclick="closeModal('modal-quick'); openModal('modal-reminder');">⏰ یادآور جدید</button>
-        <button class="btn btn-outline" onclick="closeModal('modal-quick'); openModal('modal-contact');">👤 طرف‌حساب جدید</button>
-        <button class="btn btn-outline" onclick="closeModal('modal-quick'); openModal('modal-note');">📝 یادداشت سریع</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Contact Modal -->
-  <div class="modal-backdrop" id="modal-contact" onclick="closeBackdrop(event, 'modal-contact')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>👤 افزودن مشتری / طرف‌حساب</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-contact')">✕</button>
-      </div>
-      <label>نام و نام خانوادگی یا نام فروشگاه</label>
-      <input type="text" id="cntName" placeholder="مثلاً: آقای رضایی" />
-      <label>شماره موبایل</label>
-      <input type="tel" id="cntPhone" placeholder="0915..." />
-      <label>مانده حساب اولیه (اختیاری - تومان)</label>
-      <input type="number" id="cntInitBal" value="0" />
-      <select id="cntInitType" style="margin-top:6px;">
-        <option value="receivable">به ما بدهکار است (طلب ما)</option>
-        <option value="payable">از ما طلبکار است (بدهی ما)</option>
-      </select>
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveContact()">ذخیره طرف‌حساب</button>
-    </div>
-  </div>
-
-  <!-- Transaction Modal -->
-  <div class="modal-backdrop" id="modal-trx" onclick="closeBackdrop(event, 'modal-trx')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>💸 ثبت دریافت یا پرداخت</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-trx')">✕</button>
-      </div>
-      <label>نوع عملیات</label>
-      <select id="trxType">
-        <option value="income">دریافت وجه (ورودی صندوق / وصول از مشتری)</option>
-        <option value="expense">پرداخت وجه / هزینه (خروجی صندوق / پرداخت به همکار)</option>
-      </select>
-      <label>طرف‌حساب (اختیاری برای هزینه عمومی)</label>
-      <select id="trxContact"></select>
-      <label>مبلغ (تومان)</label>
-      <input type="number" id="trxAmount" placeholder="مثلاً: 500000" />
-      <label>شرح / بابت</label>
-      <input type="text" id="trxTitle" placeholder="مثلاً: تسویه قسمتی از حساب / کرایه مغازه" />
-      <label>تاریخ شمسی</label>
-      <input type="text" id="trxDate" />
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveTransaction()">ثبت در دفتر</button>
-    </div>
-  </div>
-
-  <!-- Invoice Modal -->
-  <div class="modal-backdrop" id="modal-invoice" onclick="closeBackdrop(event, 'modal-invoice')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>🧾 صدور فاکتور فروش</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-invoice')">✕</button>
-      </div>
-      <label>انتخاب مشتری</label>
-      <select id="invContact"></select>
-      <label>تاریخ فاکتور</label>
-      <input type="text" id="invDate" />
-
-      <div style="margin-top:10px; font-size:12px; font-weight:bold;">اقلام فاکتور:</div>
-      <div id="invoiceItemsContainer" style="margin-top:6px;"></div>
-      <button class="btn btn-outline btn-sm" onclick="addInvoiceRow()">+ افزودن ردیف کالا</button>
-
-      <div class="grid-2" style="margin-top:8px;">
-        <div>
-          <label>تخفیف (تومان)</label>
-          <input type="number" id="invDiscount" value="0" oninput="recalcInvoice()" />
-        </div>
-        <div>
-          <label>مبلغ دریافت‌شده الان (تومان)</label>
-          <input type="number" id="invPaid" value="0" oninput="recalcInvoice()" />
+    <!-- صفحه مشاهده جزئیات یک رکورد -->
+    <section id="view-detail" class="view">
+      <div class="card">
+        <div id="recDetailBox" class="detail-box"></div>
+        <div class="btn-row">
+          <button type="button" id="backToListBtn" class="btn btn-ghost">بازگشت به لیست</button>
         </div>
       </div>
+    </section>
 
-      <div class="stat-box" style="margin-top:10px; text-align:right; font-size:12px; line-height:1.8;">
-        <div>جمع قابل پرداخت: <b id="invTotalDisplay">0</b> تومان</div>
-        <div>مانده نسیه (روی حساب مشتری): <b id="invRemainDisplay" class="c-red">0</b> تومان</div>
-      </div>
-
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveInvoice()">ثبت نهایی فاکتور</button>
-    </div>
-  </div>
-
-  <!-- Check / Installment Modal -->
-  <div class="modal-backdrop" id="modal-check" onclick="closeBackdrop(event, 'modal-check')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>💳 ثبت چک یا قسط</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-check')">✕</button>
-      </div>
-      <label>نوع</label>
-      <select id="chkKind">
-        <option value="check_in">چک دریافتی (از مشتری)</option>
-        <option value="check_out">چک پرداختی (به دیگران)</option>
-        <option value="installment">قسط وام یا خرید قسطی</option>
-      </select>
-      <label>طرف‌حساب مرتبط</label>
-      <select id="chkContact"></select>
-      <label>مبلغ (تومان)</label>
-      <input type="number" id="chkAmount" placeholder="مبلغ چک یا قسط" />
-      <label>تاریخ سررسید (شمسی)</label>
-      <input type="text" id="chkDueDate" placeholder="مثلاً: 1405/10/15" />
-      <label>شماره صیادی / بانک / توضیحات</label>
-      <input type="text" id="chkNote" placeholder="مثلاً: بانک ملت - صیادی ۱۲۳۴" />
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveCheck()">ثبت چک / قسط</button>
-    </div>
-  </div>
-
-  <!-- Reminder Modal -->
-  <div class="modal-backdrop" id="modal-reminder" onclick="closeBackdrop(event, 'modal-reminder')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>⏰ ثبت یادآور جدید</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-reminder')">✕</button>
-      </div>
-      <label>عنوان یادآور</label>
-      <input type="text" id="remTitle" placeholder="مثلاً: تماس با باربری / واریز شارژ" />
-      <div class="grid-2">
-        <div>
-          <label>تاریخ شمسی</label>
-          <input type="text" id="remDate" />
+    <!-- صفحه لایسنس و شناسه دستگاه -->
+    <section id="view-license" class="view">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label for="myDeviceId">شناسه دستگاه شما (Device ID)</label>
+            <input type="text" id="myDeviceId" class="ltr" readonly />
+          </div>
+          <div>
+            <label for="licenseInput">کد لایسنس دریافتی</label>
+            <input type="text" id="licenseInput" class="ltr" placeholder="VPCDR-V2...." />
+          </div>
         </div>
-        <div>
-          <label>ساعت</label>
-          <input type="time" id="remTime" value="10:00" />
+
+        <div class="btn-row">
+          <button type="button" id="copyDeviceBtn" class="btn btn-ghost">کپی شناسه دستگاه</button>
+          <button type="button" id="activateLicBtn" class="btn btn-success">بررسی و فعال‌سازی لایسنس</button>
+          <button type="button" id="clearLicBtn" class="btn btn-danger">حذف لایسنس فعال</button>
+        </div>
+
+        <div id="licInfoBox" class="detail-box" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- صفحه پشتیبان‌گیری و بازیابی -->
+    <section id="view-backup" class="view">
+      <div class="card">
+        <p style="margin-top:0; font-size:0.84rem; color:var(--muted);">
+          پشتیبان‌گیری و بازیابی کامل اطلاعات برنامه، لایسنس و شناسه دستگاه.
+        </p>
+        <div class="btn-row">
+          <button type="button" id="dlAppBackupBtn" class="btn btn-success">دانلود بکاپ (.json)</button>
+          <button type="button" id="showAppBackupBtn" class="btn btn-ghost">نمایش متن بکاپ</button>
+          <label class="btn btn-primary" style="margin:0; cursor:pointer; display:inline-flex; align-items:center;">
+            انتخاب فایل بکاپ
+            <input type="file" id="appBackupFile" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+
+        <div style="margin-top:10px;">
+          <label for="appBackupText">متن بکاپ (JSON)</label>
+          <textarea id="appBackupText" class="ltr" rows="5" placeholder="متن JSON بکاپ..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" id="restoreAppTextBtn" class="btn btn-success">بازیابی از متن</button>
         </div>
       </div>
-      <label>تکرار</label>
-      <select id="remRepeat">
-        <option value="none">یک‌بار (بدون تکرار)</option>
-        <option value="daily">روزانه</option>
-        <option value="weekly">هفتگی</option>
-        <option value="monthly">ماهانه</option>
-      </select>
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveReminder()">ذخیره یادآور</button>
-    </div>
+    </section>
   </div>
 
-  <!-- Note Modal -->
-  <div class="modal-backdrop" id="modal-note" onclick="closeBackdrop(event, 'modal-note')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b>📝 یادداشت جدید</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-note')">✕</button>
-      </div>
-      <label>عنوان</label>
-      <input type="text" id="noteTitle" placeholder="موضوع یادداشت" />
-      <label>متن یادداشت</label>
-      <textarea id="noteBody" rows="4" placeholder="توضیحات یا لیست سفارش‌ها..."></textarea>
-      <button class="btn btn-primary btn-block" style="margin-top:12px;" onclick="saveNote()">ذخیره یادداشت</button>
-    </div>
-  </div>
+  <script>
+    (function () {
+      const VIEW_KEY = "vpcdr_app_current_view_v1";
+      const STACK_KEY = "vpcdr_app_nav_stack_v1";
+      const DEV_KEY = "vpcdr_app_device_id_v1";
+      const LIC_KEY = "vpcdr_app_license_v1";
+      const ITEMS_KEY = "vpcdr_app_items_v1";
 
-  <!-- Customer Card Detail Modal -->
-  <div class="modal-backdrop" id="modal-ledger" onclick="closeBackdrop(event, 'modal-ledger')">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <b id="ledgerTitle">کارت حساب مشتری</b>
-        <button class="btn btn-outline btn-sm" onclick="closeModal('modal-ledger')">✕</button>
-      </div>
-      <div id="ledgerSummary" class="stat-box" style="margin-bottom:10px;"></div>
-      <button class="btn btn-primary btn-block btn-sm" id="shareLedgerBtn" style="margin-bottom:10px;">📤 ارسال صورت‌حساب در پیام‌رسان</button>
-      <div id="ledgerHistory"></div>
-    </div>
-  </div>
+      const TITLES = {
+        home: "صفحه اصلی",
+        records: "لیست موارد",
+        detail: "مشاهده جزئیات",
+        license: "لایسنس و دستگاه",
+        backup: "پشتیبان‌گیری و بازیابی"
+      };
 
-<script>
+      let navStack = [];
+      let currentView = "home";
+      let clearArmed = false;
 
-// ==========================================
-// VPCDR Offline Cryptographic Engine (SHA-256 + ECDSA NIST P-256 Pure BigInt)
-// ==========================================
-const VPCDR_CRYPTO = (() => {
-  const K256 = new Uint32Array([
-    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-  ]);
-
-  function sha256Bytes(msgBytes) {
-    const l = msgBytes.length;
-    const bitLenHi = Math.floor((l * 8) / 0x100000000);
-    const bitLenLo = (l * 8) >>> 0;
-    const padLen = (((l + 8) >> 6) + 1) << 6;
-    const buf = new Uint8Array(padLen);
-    buf.set(msgBytes);
-    buf[l] = 0x80;
-    const dv = new DataView(buf.buffer);
-    dv.setUint32(padLen - 8, bitLenHi, false);
-    dv.setUint32(padLen - 4, bitLenLo, false);
-
-    let h0=0x6a09e667, h1=0xbb67ae85, h2=0x3c6ef372, h3=0xa54ff53a,
-        h4=0x510e527f, h5=0x9b05688c, h6=0x1f83d9ab, h7=0x5be0cd19;
-    const w = new Uint32Array(64);
-
-    for (let i = 0; i < padLen; i += 64) {
-      for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4, false);
-      for (let t = 16; t < 64; t++) {
-        const s0 = ((w[t-15]>>>7)|(w[t-15]<<25)) ^ ((w[t-15]>>>18)|(w[t-15]<<14)) ^ (w[t-15]>>>3);
-        const s1 = ((w[t-2]>>>17)|(w[t-2]<<15)) ^ ((w[t-2]>>>19)|(w[t-2]<<13)) ^ (w[t-2]>>>10);
-        w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
+      function showBanner(msg, type = "info") {
+        const el = document.getElementById("globalBanner");
+        el.textContent = msg;
+        el.className = "banner show " + type;
       }
-      let a=h0, b=h1, c=h2, d=h3, e=h4, f=h5, g=h6, h=h7;
-      for (let t = 0; t < 64; t++) {
-        const S1 = ((e>>>6)|(e<<26)) ^ ((e>>>11)|(e<<21)) ^ ((e>>>25)|(e<<7));
-        const ch = (e & f) ^ (~e & g);
-        const temp1 = (h + S1 + ch + K256[t] + w[t]) >>> 0;
-        const S0 = ((a>>>2)|(a<<30)) ^ ((a>>>13)|(a<<19)) ^ ((a>>>22)|(a<<10));
-        const maj = (a & b) ^ (a & c) ^ (b & c);
-        const temp2 = (S0 + maj) >>> 0;
-        h=g; g=f; f=e; e=(d + temp1)>>>0; d=c; c=b; b=a; a=(temp1 + temp2)>>>0;
+
+      function jalaliNow() {
+        try {
+          return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {
+            year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit"
+          }).format(new Date());
+        } catch (_) {
+          return new Date().toISOString().slice(0, 16);
+        }
       }
-      h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
-      h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
-    }
-    const out = new Uint8Array(32);
-    const outDv = new DataView(out.buffer);
-    [h0,h1,h2,h3,h4,h5,h6,h7].forEach((v, idx) => outDv.setUint32(idx*4, v, false));
-    return out;
-  }
 
-  function strToBytes(str) { return new TextEncoder().encode(str); }
-  function bytesToStr(bytes) { return new TextDecoder().decode(bytes); }
-  function bytesToBigInt(bytes) {
-    let hex = '';
-    for (let i = 0; i < bytes.length; i++) hex += bytes[i].toString(16).padStart(2, '0');
-    return BigInt('0x' + (hex || '0'));
-  }
-  function b64urlDecode(str) {
-    str = str.replace(/-/g, '+').replace(/_/g, '/');
-    while (str.length % 4) str += '=';
-    const bin = atob(str);
-    const out = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-    return out;
-  }
-
-  const P  = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
-  const A  = 0xffffffff00000001000000000000000000000000fffffffffffffffffffffffcn;
-  const N  = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
-  const Gx = 0x6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296n;
-  const Gy = 0x4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5n;
-
-  function mod(a, m) {
-    const r = a % m;
-    return r >= 0n ? r : r + m;
-  }
-  function modInv(a, m) {
-    let t = 0n, newT = 1n, r = m, newR = mod(a, m);
-    while (newR !== 0n) {
-      const q = r / newR;
-      [t, newT] = [newT, t - q * newT];
-      [r, newR] = [newR, r - q * newR];
-    }
-    if (r > 1n) throw new Error('Not invertible');
-    return mod(t, m);
-  }
-  function pointAdd(P1, P2) {
-    if (!P1) return P2;
-    if (!P2) return P1;
-    const [x1, y1] = P1;
-    const [x2, y2] = P2;
-    if (x1 === x2) {
-      if (mod(y1 + y2, P) === 0n) return null;
-      const lam = mod((3n * x1 * x1 + A) * modInv(2n * y1, P), P);
-      const x3 = mod(lam * lam - 2n * x1, P);
-      const y3 = mod(lam * (x1 - x3) - y1, P);
-      return [x3, y3];
-    }
-    const lam = mod((y2 - y1) * modInv(x2 - x1, P), P);
-    const x3 = mod(lam * lam - x1 - x2, P);
-    const y3 = mod(lam * (x1 - x3) - y1, P);
-    return [x3, y3];
-  }
-  function pointMul(k, pt = [Gx, Gy]) {
-    let res = null, addend = pt;
-    let scalar = mod(k, N);
-    while (scalar > 0n) {
-      if (scalar & 1n) res = pointAdd(res, addend);
-      addend = pointAdd(addend, addend);
-      scalar >>= 1n;
-    }
-    return res;
-  }
-
-  function verifyLicense(tokenStr, pubJwk) {
-    try {
-      if (!tokenStr || typeof tokenStr !== 'string') return { valid: false, reason: 'کد لایسنس وارد نشده است' };
-      const clean = tokenStr.trim().replace(/\s+/g, '');
-      const parts = clean.split('.');
-      if (parts.length !== 3 || parts[0] !== 'VPCDR2') {
-        return { valid: false, reason: 'فرمت کد لایسنس صحیح نیست' };
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
-      const payloadB64 = parts[1];
-      const sigBytes = b64urlDecode(parts[2]);
-      if (sigBytes.length !== 64) return { valid: false, reason: 'طول امضای دیجیتال نامعتبر است' };
 
-      const r = bytesToBigInt(sigBytes.slice(0, 32));
-      const s = bytesToBigInt(sigBytes.slice(32, 64));
-      if (r <= 0n || r >= N || s <= 0n || s >= N) return { valid: false, reason: 'مقادیر امضا نامعتبر است' };
-
-      const Qx = bytesToBigInt(b64urlDecode(pubJwk.x));
-      const Qy = bytesToBigInt(b64urlDecode(pubJwk.y));
-      const Q = [Qx, Qy];
-
-      const msgHash = sha256Bytes(strToBytes(payloadB64));
-      const z = bytesToBigInt(msgHash);
-
-      const w = modInv(s, N);
-      const u1 = mod(z * w, N);
-      const u2 = mod(r * w, N);
-      const pt = pointAdd(pointMul(u1, [Gx, Gy]), pointMul(u2, Q));
-      if (!pt) return { valid: false, reason: 'امضای دیجیتال معتبر نیست' };
-      const v = mod(pt[0], N);
-      if (v !== r) return { valid: false, reason: 'امضای دیجیتال جعلی یا دستکاری شده است' };
-
-      const payloadJson = bytesToStr(b64urlDecode(payloadB64));
-      const payload = JSON.parse(payloadJson);
-      return { valid: true, payload };
-    } catch (e) {
-      return { valid: false, reason: 'خطا در بررسی لایسنس' };
-    }
-  }
-
-  return { verifyLicense };
-})();
-
-
-// ==========================================
-// 1. LICENSE & ANTI-TAMPER GUARD (OFFLINE ECDSA P-256)
-// ==========================================
-const VPCDR_PUBLIC_JWK = {"kty": "EC", "crv": "P-256", "x": "kPAut8GnhrqQXevs8Mnvu500UmY82z7vBuLmu5Evs9o", "y": "A2gmMdbB3yOU_ED1f2nbwoVhCIzmcxa69Oo_eqH95Gc", "ext": true};
-const DB_KEY = 'vpcdr_app_unified_db_v2';
-const SEC_KEY = 'vpcdr_sec_guard_v2';
-const TRIAL_LIMIT_RECORDS = 15; // Free trial allows up to 15 total records before requiring license
-
-function getOrCreateInstallId() {
-  let sec = {};
-  try { sec = JSON.parse(localStorage.getItem(SEC_KEY) || '{}'); } catch(e) {}
-  if (!sec.installId) {
-    const rnd = new Uint8Array(6);
-    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
-    else for (let i=0;i<6;i++) rnd[i] = Math.floor(Math.random()*256);
-    const hex = Array.from(rnd).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-    sec.installId = 'VP-' + hex.slice(0,4) + '-' + hex.slice(4,8) + '-' + hex.slice(8,12);
-    sec.firstRun = Math.floor(Date.now() / 1000);
-    sec.lastSeen = sec.firstRun;
-    localStorage.setItem(SEC_KEY, JSON.stringify(sec));
-  }
-  return sec.installId;
-}
-
-function evaluateLicenseState() {
-  const installId = getOrCreateInstallId();
-  let sec = JSON.parse(localStorage.getItem(SEC_KEY) || '{}');
-  const nowSec = Math.floor(Date.now() / 1000);
-
-  // Clock rollback detection (tolerance: 12 hours)
-  if (sec.lastSeen && nowSec + 43200 < sec.lastSeen) {
-    return { isLicensed: false, reason: 'تغییر غیرمجاز ساعت دستگاه به عقب تشخیص داده شد!', installId };
-  }
-  if (nowSec > (sec.lastSeen || 0)) {
-    sec.lastSeen = nowSec;
-    localStorage.setItem(SEC_KEY, JSON.stringify(sec));
-  }
-
-  if (!sec.licenseToken) {
-    return { isLicensed: false, reason: 'نسخه آزمایشی (محدود به ' + TRIAL_LIMIT_RECORDS + ' رکورد)', installId };
-  }
-
-  const check = VPCDR_CRYPTO.verifyLicense(sec.licenseToken, VPCDR_PUBLIC_JWK);
-  if (!check.valid) {
-    return { isLicensed: false, reason: check.reason, installId };
-  }
-  const p = check.payload;
-  if (p.d !== 'ALL' && p.d !== installId) {
-    return { isLicensed: false, reason: 'این لایسنس متعلق به دستگاه دیگری است (' + p.d + ')', installId };
-  }
-  if (p.exp && p.exp > 0 && nowSec > p.exp) {
-    return { isLicensed: false, reason: 'مدت اعتبار این لایسنس به پایان رسیده است.', installId };
-  }
-  return {
-    isLicensed: true,
-    installId,
-    customer: p.c,
-    licId: p.id,
-    exp: p.exp,
-    deviceLock: p.d
-  };
-}
-
-function activateLicenseFromInput() {
-  const token = document.getElementById('licenseInputBox').value.trim();
-  const installId = getOrCreateInstallId();
-  const check = VPCDR_CRYPTO.verifyLicense(token, VPCDR_PUBLIC_JWK);
-  if (!check.valid) {
-    alert('❌ خطا: ' + check.reason);
-    return;
-  }
-  const p = check.payload;
-  if (p.d !== 'ALL' && p.d !== installId) {
-    alert('❌ این کد لایسنس برای شناسه دستگاه دیگری صادر شده است.\nشناسه دستگاه شما: ' + installId);
-    return;
-  }
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (p.exp && p.exp > 0 && nowSec > p.exp) {
-    alert('❌ این کد لایسنس منقضی شده است.');
-    return;
-  }
-  const sec = JSON.parse(localStorage.getItem(SEC_KEY) || '{}');
-  sec.licenseToken = token;
-  sec.lastSeen = nowSec;
-  localStorage.setItem(SEC_KEY, JSON.stringify(sec));
-  document.getElementById('licenseInputBox').value = '';
-  renderLicenseUI();
-  showToast('🎉 برنامه برای «' + p.c + '» با موفقیت فعال شد!');
-}
-
-function copyInstallId() {
-  const id = getOrCreateInstallId();
-  navigator.clipboard.writeText(id).then(() => showToast('شناسه نصب کپی شد: ' + id));
-}
-
-function renderLicenseUI() {
-  const st = evaluateLicenseState();
-  document.getElementById('installIdDisplay').textContent = st.installId;
-  const badge = document.getElementById('licenseBadge');
-  const tag = document.getElementById('licStatusTag');
-  const details = document.getElementById('licDetailsText');
-
-  if (st.isLicensed) {
-    badge.textContent = 'نسخه اصلی ✓';
-    badge.className = 'lic-pill lic-active';
-    tag.textContent = 'فعال و معتبر';
-    tag.className = 'badge b-green';
-    const expStr = (!st.exp || st.exp === 0) ? 'دائمی (نامحدود)' : new Date(st.exp * 1000).toLocaleDateString('fa-IR');
-    details.innerHTML = `صاحب امتیاز: <b>${st.customer}</b> | شناسه لایسنس: <span dir="ltr">${st.licId}</span><br/>اعتبار: <b>${expStr}</b>`;
-  } else {
-    badge.textContent = 'نسخه آزمایشی';
-    badge.className = 'lic-pill lic-trial';
-    tag.textContent = 'نیاز به فعال‌سازی';
-    tag.className = 'badge b-warn';
-    details.innerHTML = `<span class="c-warn">${st.reason}</span><br/>برای استفاده نامحدود، شناسه نصب بالا را برای پشتیبانی بفرستید.`;
-  }
-}
-
-function checkTrialGuard() {
-  const st = evaluateLicenseState();
-  if (st.isLicensed) return true;
-  const totalItems = db.contacts.length + db.transactions.length + db.checks.length + db.reminders.length;
-  if (totalItems >= TRIAL_LIMIT_RECORDS) {
-    alert('⚠️ سقف استفاده رایگان آزمایشی (' + TRIAL_LIMIT_RECORDS + ' رکورد) تکمیل شده است.\nلطفاً از بخش تنظیمات، کد لایسنس خود را وارد کنید.');
-    switchTab('settings');
-    return false;
-  }
-  return true;
-}
-
-// ==========================================
-// 2. UNIFIED DATABASE & SMART MERGE ENGINE
-// ==========================================
-function defaultDB() {
-  return {
-    meta: {
-      app: 'VPCDR_Assistant_Accountant',
-      version: '2.0.0',
-      shopName: 'دستیار و حسابدار VPCDR',
-      shopInfo: '',
-      theme: 'light',
-      sbUrl: '',
-      sbKey: '',
-      sbWorkspace: ''
-    },
-    contacts: [],
-    transactions: [],
-    checks: [],
-    reminders: [],
-    notes: []
-  };
-}
-
-let db = defaultDB();
-try {
-  const saved = JSON.parse(localStorage.getItem(DB_KEY));
-  if (saved && saved.meta) db = Object.assign(defaultDB(), saved);
-} catch(e) {}
-
-function persistDB() {
-  localStorage.setItem(DB_KEY, JSON.stringify(db));
-  renderAll();
-}
-
-function genId(prefix) {
-  return prefix + '_' + Date.now() + '_' + Math.random().toString(36).substring(2, 6);
-}
-
-// Smart Record-Level Merge (newer updated_at wins, preserves offline changes)
-function mergeCollections(localArr, incomingArr) {
-  const map = new Map();
-  (localArr || []).forEach(item => map.set(item.id, item));
-  (incomingArr || []).forEach(inc => {
-    const ex = map.get(inc.id);
-    if (!ex || (inc.updated_at || 0) >= (ex.updated_at || 0)) {
-      map.set(inc.id, inc);
-    }
-  });
-  return Array.from(map.values());
-}
-
-function mergeIncomingDatabase(incoming) {
-  if (!incoming || !incoming.meta) throw new Error('ساختار فایل پشتیبان معتبر نیست.');
-  db.contacts = mergeCollections(db.contacts, incoming.contacts);
-  db.transactions = mergeCollections(db.transactions, incoming.transactions);
-  db.checks = mergeCollections(db.checks, incoming.checks);
-  db.reminders = mergeCollections(db.reminders, incoming.reminders);
-  db.notes = mergeCollections(db.notes, incoming.notes);
-  persistDB();
-}
-
-function exportBackupJson() {
-  const jDate = getJalaliToday().replace(/\//g, '-');
-  const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `VPCDR-Backup-${jDate}.json`;
-  a.click();
-  showToast('فایل پشتیبان دانلود شد!');
-}
-
-function handleBackupFile(ev) {
-  const file = ev.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      const cCount = (parsed.contacts || []).length;
-      const tCount = (parsed.transactions || []).length;
-      const msg = `فایل پشتیبان شناسایی شد:\n• طرف‌حساب‌ها: ${cCount}\n• فاکتور و تراکنش‌ها: ${tCount}\n\nآیا مایلید با اطلاعات فعلی ادغام هوشمند (Merge) شود؟`;
-      if (confirm(msg)) {
-        mergeIncomingDatabase(parsed);
-        showToast('✅ اطلاعات با موفقیت ادغام و بازیابی شد!');
+      function getDeviceId() {
+        let id = localStorage.getItem(DEV_KEY);
+        if (!id) {
+          const rnd = Math.random().toString(16).slice(2, 10).toUpperCase();
+          id = "DEV-" + rnd + "-VPCDR";
+          localStorage.setItem(DEV_KEY, id);
+        }
+        return id;
       }
-    } catch (err) {
-      alert('❌ خطا در خواندن فایل پشتیبان: ' + err.message);
-    }
-    ev.target.value = '';
-  };
-  reader.readAsText(file);
-}
 
-// Optional Supabase Sync (GET/UPSERT single workspace JSON row)
-function saveCloudConfig() {
-  db.meta.sbUrl = document.getElementById('sbUrl').value.trim().replace(/\/$/, '');
-  db.meta.sbKey = document.getElementById('sbKey').value.trim();
-  db.meta.sbWorkspace = document.getElementById('sbWorkspace').value.trim();
-  persistDB();
-  showToast('تنظیمات ابری ذخیره شد.');
-}
-
-async function syncWithSupabase() {
-  const { sbUrl, sbKey, sbWorkspace } = db.meta;
-  if (!sbUrl || !sbKey || !sbWorkspace) {
-    alert('لطفاً ابتدا URL، کلید Anon و شناسه فضای کاری Supabase را وارد و ذخیره کنید.');
-    return;
-  }
-  try {
-    showToast('در حال همگام‌سازی ابری...');
-    const headers = {
-      'apikey': sbKey,
-      'Authorization': 'Bearer ' + sbKey,
-      'Content-Type': 'application/json',
-      'Prefer': 'resolution=merge-duplicates'
-    };
-    // 1. Fetch remote state
-    const getRes = await fetch(`${sbUrl}/rest/v1/vpcdr_workspaces?workspace_id=eq.${encodeURIComponent(sbWorkspace)}&select=payload`, { headers });
-    if (getRes.ok) {
-      const rows = await getRes.json();
-      if (rows.length && rows[0].payload) {
-        mergeIncomingDatabase(rows[0].payload);
+      function getItems() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(ITEMS_KEY) || "[]");
+          return Array.isArray(arr) ? arr : [];
+        } catch (_) {
+          return [];
+        }
       }
-    }
-    // 2. Push merged state
-    const postRes = await fetch(`${sbUrl}/rest/v1/vpcdr_workspaces`, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify({ workspace_id: sbWorkspace, payload: db, updated_at: new Date().toISOString() })
-    });
-    if (!postRes.ok) throw new Error('خطا در ارسال به سرور (' + postRes.status + ')');
-    showToast('☁️ همگام‌سازی ابری با موفقیت انجام شد!');
-  } catch (err) {
-    alert('❌ خطای همگام‌سازی: ' + err.message + '\nبرنامه همچنان بصورت آفلاین کار می‌کند.');
-  }
-}
 
-// ==========================================
-// 3. CALENDAR HELPERS (JALALI, GREGORIAN, HIJRI)
-// ==========================================
-function getJalaliToday() {
-  try {
-    const parts = new Intl.DateTimeFormat('fa-IR-u-nu-latn', { year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
-    const y = parts.find(p => p.type === 'year').value;
-    const m = parts.find(p => p.type === 'month').value;
-    const d = parts.find(p => p.type === 'day').value;
-    return `${y}/${m}/${d}`;
-  } catch(e) {
-    return '1405/09/14';
-  }
-}
+      function setItems(arr) {
+        localStorage.setItem(ITEMS_KEY, JSON.stringify(arr));
+      }
 
-function initCalendars() {
-  const now = new Date();
-  try {
-    document.getElementById('todayJalali').textContent = '📅 ' + new Intl.DateTimeFormat('fa-IR', { dateStyle: 'full' }).format(now);
-    document.getElementById('todayGregorian').textContent = 'میلادی: ' + new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(now);
-    document.getElementById('todayHijri').textContent = 'قمری: ' + new Intl.DateTimeFormat('fa-IR-u-ca-islamic', { dateStyle: 'medium' }).format(now);
-  } catch(e) {
-    document.getElementById('todayJalali').textContent = '📅 ' + getJalaliToday();
-  }
-}
+      function getSavedLicense() {
+        try {
+          return JSON.parse(localStorage.getItem(LIC_KEY) || "null");
+        } catch (_) {
+          return null;
+        }
+      }
 
-// ==========================================
-// 4. BUSINESS LOGIC (CONTACTS, INVOICES, CHECKS, REMINDERS)
-// ==========================================
-function formatNum(n) {
-  return Math.round(Number(n || 0)).toLocaleString('fa-IR');
-}
+      function saveNavStack() {
+        try {
+          localStorage.setItem(STACK_KEY, JSON.stringify(navStack));
+        } catch (_) {}
+      }
 
-// Calculate live balance for each contact
-// Positive = Customer owes us (طلب ما), Negative = We owe them (بدهی ما)
-function computeContactBalances() {
-  const balMap = {};
-  db.contacts.filter(c => !c.deleted).forEach(c => {
-    balMap[c.id] = Number(c.initBalance || 0);
-  });
+      function loadNavStack() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STACK_KEY) || "[]");
+          return Array.isArray(raw) ? raw.filter(v => TITLES[v] && v !== "detail") : [];
+        } catch (_) {
+          return [];
+        }
+      }
 
-  db.transactions.filter(t => !t.deleted && t.contactId).forEach(t => {
-    if (!(t.contactId in balMap)) return;
-    if (t.type === 'invoice') {
-      // Invoice increases what customer owes by (total - paid)
-      const remain = Number(t.amount || 0) - Number(t.paid || 0);
-      balMap[t.contactId] += remain;
-    } else if (t.type === 'income') {
-      // Customer paid us -> reduces their debt to us
-      balMap[t.contactId] -= Number(t.amount || 0);
-    } else if (t.type === 'expense') {
-      // We paid them -> increases balance (reduces our debt to them)
-      balMap[t.contactId] += Number(t.amount || 0);
-    }
-  });
+      function parseSerialToken(serialStr) {
+        const clean = String(serialStr || "").trim();
+        const parts = clean.split(".");
+        if (parts.length !== 3 || parts[0] !== "VPCDR-V2") {
+          return { ok: false, reason: "ساختار کد لایسنس معتبر نیست." };
+        }
+        try {
+          const b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+          const pad = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+          const jsonStr = decodeURIComponent(escape(atob(pad)));
+          const data = JSON.parse(jsonStr);
+          if (!data || !data.device) {
+            return { ok: false, reason: "اطلاعات داخلی لایسنس ناقص است." };
+          }
+          const isPerm = data.exp === "PERMANENT" || Number(data.days) >= 30000;
+          if (!isPerm && data.exp) {
+            const expTime = Date.parse(data.exp);
+            if (!isNaN(expTime) && Date.now() > expTime) {
+              return { ok: false, reason: "مدت اعتبار لایسنس به پایان رسیده است." };
+            }
+          }
+          return { ok: true, data, isPerm, raw: clean };
+        } catch (_) {
+          return { ok: false, reason: "خواندن محتوای لایسنس ناموفق بود." };
+        }
+      }
 
-  // Cleared checks settle contact balance
-  db.checks.filter(ch => !ch.deleted && ch.status === 'cleared' && ch.contactId).forEach(ch => {
-    if (!(ch.contactId in balMap)) return;
-    if (ch.kind === 'check_in') balMap[ch.contactId] -= Number(ch.amount || 0);
-    if (ch.kind === 'check_out' || ch.kind === 'installment') balMap[ch.contactId] += Number(ch.amount || 0);
-  });
+      function refreshLicenseUI() {
+        const badge = document.getElementById("licBadge");
+        const box = document.getElementById("licInfoBox");
+        const devId = getDeviceId();
+        document.getElementById("myDeviceId").value = devId;
 
-  return balMap;
-}
+        const saved = getSavedLicense();
+        if (!saved || !saved.raw) {
+          badge.textContent = "لایسنس: ثبت نشده";
+          badge.className = "badge free-lic";
+          box.innerHTML = `<div class="detail-item"><span class="detail-label">وضعیت:</span><span>لایسنس فعالی ثبت نشده است</span></div>`;
+          return;
+        }
 
-function saveContact() {
-  if (!checkTrialGuard()) return;
-  const name = document.getElementById('cntName').value.trim();
-  if (!name) { alert('نام طرف‌حساب را وارد کنید.'); return; }
-  const phone = document.getElementById('cntPhone').value.trim();
-  const rawInit = Number(document.getElementById('cntInitBal').value || 0);
-  const type = document.getElementById('cntInitType').value;
-  const initBalance = type === 'receivable' ? rawInit : -rawInit;
+        const check = parseSerialToken(saved.raw);
+        if (check.ok) {
+          badge.textContent = check.isPerm ? "لایسنس: دائمی" : `لایسنس: ${check.data.days} روزه`;
+          badge.className = "badge active-lic";
+          box.innerHTML = `
+            <div class="detail-item"><span class="detail-label">وضعیت:</span><strong style="color:#86efac;">فعال و معتبر</strong></div>
+            <div class="detail-item"><span class="detail-label">نام ثبت‌شده:</span><span>${escapeHtml(check.data.customer || "-")}</span></div>
+            <div class="detail-item"><span class="detail-label">شناسه دستگاه در کد:</span><span class="ltr">${escapeHtml(check.data.device || "-")}</span></div>
+            <div class="detail-item"><span class="detail-label">نوع اعتبار:</span><span>${check.isPerm ? "دائمی" : escapeHtml(String(check.data.days)) + " روز"}</span></div>
+          `;
+        } else {
+          badge.textContent = "لایسنس: نامعتبر/منقضی";
+          badge.className = "badge free-lic";
+          box.innerHTML = `<div class="detail-item"><span class="detail-label">وضعیت:</span><span style="color:#fca5a5;">${escapeHtml(check.reason)}</span></div>`;
+        }
+      }
 
-  db.contacts.unshift({
-    id: genId('cnt'),
-    name,
-    phone,
-    initBalance,
-    updated_at: Date.now(),
-    deleted: false
-  });
-  document.getElementById('cntName').value = '';
-  document.getElementById('cntPhone').value = '';
-  document.getElementById('cntInitBal').value = '0';
-  closeModal('modal-contact');
-  persistDB();
-  showToast('طرف‌حساب جدید ذخیره شد.');
-}
+      // ناوبری پایدار با حفظ صفحه و پشته بازگشت هنگام رفرش
+      function navigateTo(viewName, pushStack = true, saveView = true) {
+        if (!TITLES[viewName]) viewName = "home";
+        if (pushStack && currentView !== viewName && currentView !== "detail") {
+          navStack.push(currentView);
+          saveNavStack();
+        }
+        currentView = viewName;
+        if (saveView) {
+          localStorage.setItem(VIEW_KEY, viewName);
+        }
 
-function saveTransaction() {
-  if (!checkTrialGuard()) return;
-  const type = document.getElementById('trxType').value;
-  const contactId = document.getElementById('trxContact').value;
-  const amount = Number(document.getElementById('trxAmount').value || 0);
-  const title = document.getElementById('trxTitle').value.trim() || (type === 'income' ? 'دریافت نقدی' : 'پرداخت نقدی');
-  const date = document.getElementById('trxDate').value.trim() || getJalaliToday();
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        const targetEl = document.getElementById("view-" + viewName);
+        if (targetEl) targetEl.classList.add("active");
 
-  if (amount <= 0) { alert('مبلغ معتبر وارد کنید.'); return; }
+        document.querySelectorAll(".nav-item").forEach(btn => {
+          btn.classList.toggle("active", btn.getAttribute("data-target") === viewName);
+        });
 
-  db.transactions.unshift({
-    id: genId('trx'),
-    type,
-    contactId,
-    amount,
-    paid: amount,
-    title,
-    date,
-    items: [],
-    updated_at: Date.now(),
-    deleted: false
-  });
-  document.getElementById('trxAmount').value = '';
-  document.getElementById('trxTitle').value = '';
-  closeModal('modal-trx');
-  persistDB();
-  showToast('تراکنش ثبت شد.');
-}
+        document.getElementById("pageHeading").textContent = TITLES[viewName];
+        closeDrawer();
 
-// Invoice Builder
-let invoiceRows = [];
-function openInvoiceModal() {
-  populateContactSelects();
-  document.getElementById('invDate').value = getJalaliToday();
-  document.getElementById('invDiscount').value = '0';
-  document.getElementById('invPaid').value = '0';
-  invoiceRows = [{ name: '', qty: 1, price: 0 }];
-  renderInvoiceRows();
-  openModal('modal-invoice');
-}
+        if (viewName === "records") renderRecords();
+        if (viewName === "license") refreshLicenseUI();
+      }
 
-function addInvoiceRow() {
-  invoiceRows.push({ name: '', qty: 1, price: 0 });
-  renderInvoiceRows();
-}
+      function goBack() {
+        if (currentView === "detail") {
+          navigateTo("records", false, true);
+          return;
+        }
+        while (navStack.length > 0) {
+          const prev = navStack.pop();
+          saveNavStack();
+          if (prev && prev !== currentView && TITLES[prev]) {
+            navigateTo(prev, false, true);
+            return;
+          }
+        }
+        navigateTo("home", false, true);
+      }
 
-function removeInvoiceRow(idx) {
-  if (invoiceRows.length > 1) {
-    invoiceRows.splice(idx, 1);
-    renderInvoiceRows();
-  }
-}
+      function openDrawer() {
+        document.getElementById("drawer").classList.add("open");
+        document.getElementById("drawerBackdrop").classList.add("open");
+      }
 
-function renderInvoiceRows() {
-  const box = document.getElementById('invoiceItemsContainer');
-  box.innerHTML = invoiceRows.map((r, i) => `
-    <div class="invoice-row">
-      <input type="text" placeholder="نام کالا/خدمات" value="${r.name}" oninput="invoiceRows[${i}].name=this.value" />
-      <input type="number" placeholder="تعداد" value="${r.qty}" min="1" oninput="invoiceRows[${i}].qty=Number(this.value||0); recalcInvoice()" />
-      <input type="number" placeholder="فی (تومان)" value="${r.price||''}" oninput="invoiceRows[${i}].price=Number(this.value||0); recalcInvoice()" />
-      <button class="btn btn-danger btn-sm" onclick="removeInvoiceRow(${i})">✕</button>
-    </div>
-  `).join('');
-  recalcInvoice();
-}
+      function closeDrawer() {
+        document.getElementById("drawer").classList.remove("open");
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      }
 
-function recalcInvoice() {
-  const sub = invoiceRows.reduce((acc, r) => acc + (r.qty * r.price), 0);
-  const disc = Number(document.getElementById('invDiscount').value || 0);
-  const total = Math.max(0, sub - disc);
-  const paid = Number(document.getElementById('invPaid').value || 0);
-  const remain = Math.max(0, total - paid);
-  document.getElementById('invTotalDisplay').textContent = formatNum(total);
-  document.getElementById('invRemainDisplay').textContent = formatNum(remain);
-}
+      function renderRecords() {
+        const q = (document.getElementById("recSearch").value || "").trim().toLowerCase();
+        const items = getItems();
+        const container = document.getElementById("recordsList");
+        container.innerHTML = "";
 
-function saveInvoice() {
-  if (!checkTrialGuard()) return;
-  const contactId = document.getElementById('invContact').value;
-  const date = document.getElementById('invDate').value.trim() || getJalaliToday();
-  const validItems = invoiceRows.filter(r => r.name.trim() && r.price > 0);
-  if (!validItems.length) { alert('حداقل یک کالا با قیمت معتبر وارد کنید.'); return; }
+        const filtered = items.filter(it => {
+          if (!q) return true;
+          return (
+            String(it.title || "").toLowerCase().includes(q) ||
+            String(it.info || "").toLowerCase().includes(q)
+          );
+        });
 
-  const sub = validItems.reduce((acc, r) => acc + (r.qty * r.price), 0);
-  const disc = Number(document.getElementById('invDiscount').value || 0);
-  const total = Math.max(0, sub - disc);
-  const paid = Number(document.getElementById('invPaid').value || 0);
+        if (filtered.length === 0) {
+          container.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px; font-size:0.84rem;">موردی ثبت نشده است.</div>';
+          return;
+        }
 
-  if (!contactId && paid < total) {
-    alert('برای فروش نسیه (مانده‌دار)، انتخاب مشتری الزامی است.');
-    return;
-  }
-
-  db.transactions.unshift({
-    id: genId('inv'),
-    type: 'invoice',
-    contactId,
-    amount: total,
-    discount: disc,
-    paid,
-    title: 'فاکتور فروش (' + validItems.length + ' قلم)',
-    date,
-    items: validItems,
-    updated_at: Date.now(),
-    deleted: false
-  });
-  closeModal('modal-invoice');
-  persistDB();
-  showToast('🧾 فاکتور فروش ثبت شد.');
-}
-
-function saveCheck() {
-  if (!checkTrialGuard()) return;
-  const kind = document.getElementById('chkKind').value;
-  const contactId = document.getElementById('chkContact').value;
-  const amount = Number(document.getElementById('chkAmount').value || 0);
-  const dueDate = document.getElementById('chkDueDate').value.trim() || getJalaliToday();
-  const note = document.getElementById('chkNote').value.trim();
-  if (amount <= 0) { alert('مبلغ چک یا قسط را وارد کنید.'); return; }
-
-  db.checks.unshift({
-    id: genId('chk'),
-    kind,
-    contactId,
-    amount,
-    dueDate,
-    status: 'pending',
-    note,
-    updated_at: Date.now(),
-    deleted: false
-  });
-  document.getElementById('chkAmount').value = '';
-  document.getElementById('chkNote').value = '';
-  closeModal('modal-check');
-  persistDB();
-  showToast('چک / قسط ثبت شد.');
-}
-
-function changeCheckStatus(id, newStatus) {
-  const ch = db.checks.find(x => x.id === id);
-  if (ch) {
-    ch.status = newStatus;
-    ch.updated_at = Date.now();
-    persistDB();
-    showToast('وضعیت چک بروزرسانی شد.');
-  }
-}
-
-function saveReminder() {
-  if (!checkTrialGuard()) return;
-  const title = document.getElementById('remTitle').value.trim();
-  if (!title) { alert('عنوان یادآور را وارد کنید.'); return; }
-  const date = document.getElementById('remDate').value.trim() || getJalaliToday();
-  const time = document.getElementById('remTime').value || '10:00';
-  const repeat = document.getElementById('remRepeat').value;
-
-  db.reminders.unshift({
-    id: genId('rem'),
-    title,
-    date,
-    time,
-    repeat,
-    done: false,
-    updated_at: Date.now(),
-    deleted: false
-  });
-  document.getElementById('remTitle').value = '';
-  closeModal('modal-reminder');
-  persistDB();
-  showToast('یادآور ثبت شد.');
-}
-
-function toggleReminderDone(id) {
-  const r = db.reminders.find(x => x.id === id);
-  if (r) {
-    r.done = !r.done;
-    r.updated_at = Date.now();
-    persistDB();
-  }
-}
-
-function saveNote() {
-  const title = document.getElementById('noteTitle').value.trim() || 'یادداشت';
-  const body = document.getElementById('noteBody').value.trim();
-  if (!body) { alert('متن یادداشت خالی است.'); return; }
-  db.notes.unshift({
-    id: genId('not'),
-    title,
-    body,
-    date: getJalaliToday(),
-    updated_at: Date.now(),
-    deleted: false
-  });
-  document.getElementById('noteTitle').value = '';
-  document.getElementById('noteBody').value = '';
-  closeModal('modal-note');
-  persistDB();
-  showToast('یادداشت ذخیره شد.');
-}
-
-function deleteRecord(collection, id) {
-  if (!confirm('این مورد حذف شود؟')) return;
-  const item = db[collection].find(x => x.id === id);
-  if (item) {
-    item.deleted = true;
-    item.updated_at = Date.now();
-    persistDB();
-  }
-}
-
-// Open Customer Ledger Card
-function openCustomerLedger(contactId) {
-  const cnt = db.contacts.find(c => c.id === contactId);
-  if (!cnt) return;
-  const balMap = computeContactBalances();
-  const bal = balMap[contactId] || 0;
-
-  document.getElementById('ledgerTitle').textContent = 'کارت حساب: ' + cnt.name;
-  const statusText = bal > 0 ? `طلب ما از ایشان: ${formatNum(bal)} تومان`
-                   : bal < 0 ? `بدهی ما به ایشان: ${formatNum(Math.abs(bal))} تومان`
-                   : 'حساب تسویه است (۰ تومان)';
-  document.getElementById('ledgerSummary').innerHTML = `
-    <div style="font-size:13px; font-weight:bold;" class="${bal > 0 ? 'c-green' : bal < 0 ? 'c-red' : ''}">${statusText}</div>
-    <div style="font-size:11px; color:var(--muted); margin-top:4px;">تلفن: ${cnt.phone || 'ثبت نشده'}</div>
-  `;
-
-  const trxs = db.transactions.filter(t => !t.deleted && t.contactId === contactId);
-  const histEl = document.getElementById('ledgerHistory');
-  if (!trxs.length) {
-    histEl.innerHTML = '<div class="empty-state">تراکنشی برای این شخص ثبت نشده است.</div>';
-  } else {
-    histEl.innerHTML = trxs.map(t => `
-      <div class="list-item">
-        <div class="list-top">
-          <span class="list-title">${t.title}</span>
-          <b>${formatNum(t.amount)} تومان</b>
-        </div>
-        <div class="list-meta">تاریخ: ${t.date} ${t.type === 'invoice' ? '| پرداختی: ' + formatNum(t.paid) : ''}</div>
-      </div>
-    `).join('');
-  }
-
-  document.getElementById('shareLedgerBtn').onclick = () => {
-    const text = `صورت‌حساب ${cnt.name} نزد ${db.meta.shopName}:\n${statusText}\nتاریخ گزارش: ${getJalaliToday()}`;
-    if (navigator.share) navigator.share({ title: 'صورت‌حساب', text }).catch(() => {});
-    else navigator.clipboard.writeText(text).then(() => showToast('متن صورت‌حساب کپی شد!'));
-  };
-
-  openModal('modal-ledger');
-}
-
-function shareInvoiceText(trxId) {
-  const t = db.transactions.find(x => x.id === trxId);
-  if (!t) return;
-  const cnt = db.contacts.find(c => c.id === t.contactId);
-  const itemsTxt = (t.items || []).map((it, idx) => `${idx+1}. ${it.name} (${it.qty} × ${formatNum(it.price)})`).join('\n');
-  const remain = Math.max(0, t.amount - (t.paid || 0));
-  const msg = `🧾 فاکتور فروش - ${db.meta.shopName}\nمشتری: ${cnt ? cnt.name : 'متفرقه'}\nتاریخ: ${t.date}\n----------------\n${itemsTxt}\n----------------\nجمع کل: ${formatNum(t.amount)} تومان\nپرداخت شده: ${formatNum(t.paid)} تومان\nمانده حساب: ${formatNum(remain)} تومان\n${db.meta.shopInfo || ''}`;
-  if (navigator.share) navigator.share({ title: 'فاکتور فروش', text: msg }).catch(() => {});
-  else navigator.clipboard.writeText(msg).then(() => showToast('متن فاکتور کپی شد!'));
-}
-
-// ==========================================
-// 5. UI RENDERING & NAVIGATION
-// ==========================================
-function renderAll() {
-  // Apply Theme & Header
-  document.body.className = db.meta.theme === 'dark' ? 'dark' : '';
-  document.getElementById('shopTitleHeader').textContent = db.meta.shopName || 'دستیار و حسابدار VPCDR';
-  document.getElementById('setShopName').value = db.meta.shopName || '';
-  document.getElementById('setShopInfo').value = db.meta.shopInfo || '';
-  document.getElementById('sbUrl').value = db.meta.sbUrl || '';
-  document.getElementById('sbKey').value = db.meta.sbKey || '';
-  document.getElementById('sbWorkspace').value = db.meta.sbWorkspace || '';
-
-  const balMap = computeContactBalances();
-  let totalReceivable = 0, totalPayable = 0;
-  Object.values(balMap).forEach(b => {
-    if (b > 0) totalReceivable += b;
-    if (b < 0) totalPayable += Math.abs(b);
-  });
-
-  let totalIn = 0, totalOut = 0;
-  db.transactions.filter(t => !t.deleted).forEach(t => {
-    if (t.type === 'income') totalIn += Number(t.amount || 0);
-    if (t.type === 'invoice') totalIn += Number(t.paid || 0);
-    if (t.type === 'expense') totalOut += Number(t.amount || 0);
-  });
-
-  document.getElementById('dashReceivable').textContent = formatNum(totalReceivable);
-  document.getElementById('dashPayable').textContent = formatNum(totalPayable);
-  document.getElementById('dashCash').textContent = formatNum(totalIn - totalOut);
-  document.getElementById('repTotalIn').textContent = formatNum(totalIn);
-  document.getElementById('repTotalOut').textContent = formatNum(totalOut);
-
-  // Render Pending Checks (Dashboard + Assistant)
-  const activeChecks = db.checks.filter(c => !c.deleted);
-  const pendingChecks = activeChecks.filter(c => c.status === 'pending');
-  let sumIn = 0, sumOut = 0;
-  pendingChecks.forEach(c => {
-    if (c.kind === 'check_in') sumIn += Number(c.amount || 0);
-    else sumOut += Number(c.amount || 0);
-  });
-  document.getElementById('sumCheckIn').textContent = formatNum(sumIn);
-  document.getElementById('sumCheckOut').textContent = formatNum(sumOut);
-
-  const dashChkEl = document.getElementById('dashChecksList');
-  dashChkEl.innerHTML = pendingChecks.length
-    ? pendingChecks.slice(0, 4).map(c => renderCheckItem(c, true)).join('')
-    : '<div class="empty-state">چک یا قسط سررسید نزدیک ثبت نشده است.</div>';
-
-  document.getElementById('checksList').innerHTML = activeChecks.length
-    ? activeChecks.map(c => renderCheckItem(c, false)).join('')
-    : '<div class="empty-state">دفترچه چک و اقساط خالی است.</div>';
-
-  // Render Reminders
-  const activeRems = db.reminders.filter(r => !r.deleted);
-  const openRems = activeRems.filter(r => !r.done);
-  document.getElementById('dashRemindersList').innerHTML = openRems.length
-    ? openRems.slice(0, 4).map(r => renderReminderItem(r)).join('')
-    : '<div class="empty-state">یادآور باز برای امروز ندارید.</div>';
-
-  document.getElementById('remindersList').innerHTML = activeRems.length
-    ? activeRems.map(r => renderReminderItem(r)).join('')
-    : '<div class="empty-state">هنوز یادآوری ثبت نشده است.</div>';
-
-  // Render Notes
-  const qNote = (document.getElementById('noteSearch').value || '').trim();
-  const activeNotes = db.notes.filter(n => !n.deleted && (!qNote || n.title.includes(qNote) || n.body.includes(qNote)));
-  document.getElementById('notesList').innerHTML = activeNotes.length
-    ? activeNotes.map(n => `
-      <div class="list-item">
-        <div class="list-top">
-          <span class="list-title">${n.title}</span>
-          <button class="btn btn-danger btn-sm" onclick="deleteRecord('notes', '${n.id}')">حذف</button>
-        </div>
-        <div class="list-meta" style="white-space:pre-line; color:var(--text);">${n.body}</div>
-        <div class="list-meta">تاریخ: ${n.date}</div>
-      </div>
-    `).join('')
-    : '<div class="empty-state">یادداشتی یافت نشد.</div>';
-
-  // Render Transactions
-  const activeTrx = db.transactions.filter(t => !t.deleted);
-  document.getElementById('transactionsList').innerHTML = activeTrx.length
-    ? activeTrx.map(t => {
-      const cnt = db.contacts.find(c => c.id === t.contactId);
-      const badgeCls = t.type === 'expense' ? 'b-red' : 'b-green';
-      const badgeTxt = t.type === 'invoice' ? 'فاکتور فروش' : t.type === 'income' ? 'دریافت' : 'پرداخت/هزینه';
-      return `
-        <div class="list-item">
-          <div class="list-top">
-            <div>
-              <span class="badge ${badgeCls}">${badgeTxt}</span>
-              <span class="list-title"> ${t.title}</span>
+        filtered.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "compact-row";
+          row.innerHTML = `
+            <div class="row-main">
+              <div class="row-title">${idx + 1}. ${escapeHtml(it.title)}</div>
+              <div class="row-sub">${escapeHtml(it.dateFa || "")}</div>
             </div>
-            <b>${formatNum(t.amount)} تومان</b>
-          </div>
-          <div class="list-meta">
-            طرف‌حساب: <b>${cnt ? cnt.name : 'عمومی / متفرقه'}</b> | تاریخ: ${t.date}
-            ${t.type === 'invoice' ? ` | پرداختی: ${formatNum(t.paid)}` : ''}
-          </div>
-          <div style="margin-top:6px; display:flex; gap:6px;">
-            ${t.type === 'invoice' ? `<button class="btn btn-outline btn-sm" onclick="shareInvoiceText('${t.id}')">📤 ارسال فاکتور</button>` : ''}
-            <button class="btn btn-danger btn-sm" onclick="deleteRecord('transactions', '${t.id}')">حذف</button>
-          </div>
-        </div>
-      `;
-    }).join('')
-    : '<div class="empty-state">هنوز فاکتور یا تراکنشی ثبت نشده است.</div>';
+            <button type="button" class="btn btn-ghost view-item-btn" data-id="${escapeHtml(it.id)}">مشاهده</button>
+          `;
+          container.appendChild(row);
+        });
 
-  // Render Contacts
-  const qCnt = (document.getElementById('contactSearch').value || '').trim();
-  const activeCnts = db.contacts.filter(c => !c.deleted && (!qCnt || c.name.includes(qCnt) || (c.phone && c.phone.includes(qCnt))));
-  document.getElementById('contactsList').innerHTML = activeCnts.length
-    ? activeCnts.map(c => {
-      const b = balMap[c.id] || 0;
-      const bTag = b > 0 ? `<span class="badge b-green">طلب ما: ${formatNum(b)}</span>`
-                 : b < 0 ? `<span class="badge b-red">بدهی ما: ${formatNum(Math.abs(b))}</span>`
-                 : `<span class="badge b-blue">تسویه</span>`;
-      return `
-        <div class="list-item" onclick="openCustomerLedger('${c.id}')" style="cursor:pointer;">
-          <div class="list-top">
-            <span class="list-title">👤 ${c.name}</span>
-            ${bTag}
-          </div>
-          <div class="list-meta">تلفن: ${c.phone || '---'} (برای مشاهده صورت‌حساب لمس کنید)</div>
-        </div>
-      `;
-    }).join('')
-    : '<div class="empty-state">طرف‌حسابی ثبت نشده است.</div>';
+        container.querySelectorAll(".view-item-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const rec = getItems().find(r => r.id === btn.getAttribute("data-id"));
+            if (!rec) return;
+            document.getElementById("recDetailBox").innerHTML = `
+              <div class="detail-item"><span class="detail-label">عنوان:</span><strong>${escapeHtml(rec.title)}</strong></div>
+              <div class="detail-item"><span class="detail-label">توضیح / کد:</span><span>${escapeHtml(rec.info || "-")}</span></div>
+              <div class="detail-item"><span class="detail-label">تاریخ ثبت:</span><span>${escapeHtml(rec.dateFa || "-")}</span></div>
+            `;
+            navigateTo("detail", false, false);
+          });
+        });
+      }
 
-  // Top Debtors Report
-  const debtors = db.contacts.filter(c => !c.deleted && (balMap[c.id] || 0) > 0)
-    .sort((a, b) => balMap[b.id] - balMap[a.id]);
-  document.getElementById('topDebtorsList').innerHTML = debtors.length
-    ? debtors.map(c => `
-      <div class="list-item" onclick="openCustomerLedger('${c.id}')" style="cursor:pointer;">
-        <div class="list-top">
-          <b>${c.name}</b>
-          <span class="c-green"><b>${formatNum(balMap[c.id])} تومان</b></span>
-        </div>
-      </div>
-    `).join('')
-    : '<div class="empty-state">در حال حاضر طلب باز از مشتری ندارید.</div>';
+      // رویدادهای منو و ناوبری
+      document.getElementById("menuBtn").addEventListener("click", openDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+      document.getElementById("backBtn").addEventListener("click", goBack);
+      document.getElementById("homeBtn").addEventListener("click", () => navigateTo("home"));
+      document.getElementById("goRecordsBtn").addEventListener("click", () => navigateTo("records"));
+      document.getElementById("goLicenseBtn").addEventListener("click", () => navigateTo("license"));
+      document.getElementById("backToListBtn").addEventListener("click", () => navigateTo("records", false, true));
 
-  populateContactSelects();
-}
+      document.querySelectorAll(".nav-item[data-target]").forEach(btn => {
+        btn.addEventListener("click", () => navigateTo(btn.getAttribute("data-target")));
+      });
 
-function renderCheckItem(c, compact) {
-  const cnt = db.contacts.find(x => x.id === c.contactId);
-  const kindLabel = c.kind === 'check_in' ? 'چک دریافتی' : c.kind === 'check_out' ? 'چک پرداختی' : 'قسط';
-  const stBadge = c.status === 'cleared' ? '<span class="badge b-green">پاس شد</span>'
-                : c.status === 'bounced' ? '<span class="badge b-red">برگشتی</span>'
-                : '<span class="badge b-warn">در جریان</span>';
-  return `
-    <div class="list-item">
-      <div class="list-top">
-        <div>
-          ${stBadge} <span class="list-title">${kindLabel} - ${formatNum(c.amount)} تومان</span>
-        </div>
-        <span style="font-size:11px; color:var(--accent); font-weight:bold;">سررسید: ${c.dueDate}</span>
-      </div>
-      <div class="list-meta">طرف‌حساب: ${cnt ? cnt.name : 'عمومی'} ${c.note ? '| ' + c.note : ''}</div>
-      ${!compact ? `
-        <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="changeCheckStatus('${c.id}', 'cleared')">✅ پاس شد</button>
-          <button class="btn btn-outline btn-sm" onclick="changeCheckStatus('${c.id}', 'bounced')">⚠️ برگشتی</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteRecord('checks', '${c.id}')">حذف</button>
-        </div>
-      ` : ''}
-    </div>
-  `;
-}
+      // ثبت سریع
+      document.getElementById("quickAddBtn").addEventListener("click", () => {
+        const title = document.getElementById("quickTitle").value.trim();
+        const info = document.getElementById("quickInfo").value.trim();
+        if (!title) {
+          showBanner("لطفاً عنوان مورد را وارد کنید.", "err");
+          return;
+        }
+        const items = getItems();
+        items.unshift({
+          id: "IT-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+          title,
+          info,
+          dateFa: jalaliNow()
+        });
+        setItems(items);
+        document.getElementById("quickTitle").value = "";
+        document.getElementById("quickInfo").value = "";
+        showBanner("مورد جدید ذخیره شد.", "ok");
+      });
 
-function renderReminderItem(r) {
-  return `
-    <div class="list-item" style="opacity:${r.done ? 0.55 : 1};">
-      <div class="list-top">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <input type="checkbox" style="width:18px; height:18px;" ${r.done ? 'checked' : ''} onchange="toggleReminderDone('${r.id}')" />
-          <span class="list-title" style="${r.done ? 'text-decoration:line-through;' : ''}">${r.title}</span>
-        </div>
-        <button class="btn btn-danger btn-sm" onclick="deleteRecord('reminders', '${r.id}')">✕</button>
-      </div>
-      <div class="list-meta">تاریخ: ${r.date} | ساعت: ${r.time}</div>
-    </div>
-  `;
-}
+      document.getElementById("recSearch").addEventListener("input", renderRecords);
 
-function populateContactSelects() {
-  const opts = '<option value="">-- بدون طرف‌حساب (متفرقه) --</option>' +
-    db.contacts.filter(c => !c.deleted).map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-  ['trxContact', 'invContact', 'chkContact'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) {
-      const cur = el.value;
-      el.innerHTML = opts;
-      if (cur) el.value = cur;
-    }
-  });
-}
+      document.getElementById("clearRecBtn").addEventListener("click", (e) => {
+        if (!clearArmed) {
+          clearArmed = true;
+          e.target.textContent = "تأیید حذف لیست؟";
+          showBanner("برای پاک کردن لیست، دوباره روی دکمه بزنید.", "info");
+          setTimeout(() => {
+            clearArmed = false;
+            e.target.textContent = "پاک کردن لیست";
+          }, 5000);
+          return;
+        }
+        clearArmed = false;
+        e.target.textContent = "پاک کردن لیست";
+        setItems([]);
+        renderRecords();
+        showBanner("لیست پاک شد.", "ok");
+      });
 
-function switchTab(tab) {
-  ['home', 'assistant', 'accounting', 'settings'].forEach(t => {
-    document.getElementById('page-' + t).classList.toggle('active', t === tab);
-    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
-  });
-}
+      // لایسنس
+      document.getElementById("copyDeviceBtn").addEventListener("click", () => {
+        const val = document.getElementById("myDeviceId").value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(() => showBanner("شناسه دستگاه کپی شد.", "ok")).catch(() => showBanner("شناسه: " + val, "info"));
+        } else {
+          showBanner("شناسه: " + val, "info");
+        }
+      });
 
-function switchSubTab(group, sub) {
-  const panels = group === 'ast' ? ['rem', 'chk', 'note'] : ['trx', 'cnt', 'rep'];
-  panels.forEach(p => {
-    document.getElementById(`${group}-panel-${p}`).style.display = p === sub ? 'block' : 'none';
-    document.getElementById(`sub-${group}-${p}`).classList.toggle('active', p === sub);
-  });
-}
+      document.getElementById("activateLicBtn").addEventListener("click", () => {
+        const raw = document.getElementById("licenseInput").value.trim();
+        const parsed = parseSerialToken(raw);
+        if (!parsed.ok) {
+          showBanner(parsed.reason, "err");
+          return;
+        }
+        localStorage.setItem(LIC_KEY, JSON.stringify({ raw: parsed.raw, savedAt: new Date().toISOString() }));
+        document.getElementById("licenseInput").value = "";
+        refreshLicenseUI();
+        showBanner("لایسنس با موفقیت فعال شد.", "ok");
+      });
 
-function openModal(id) {
-  populateContactSelects();
-  if (id === 'modal-trx') document.getElementById('trxDate').value = getJalaliToday();
-  if (id === 'modal-reminder') document.getElementById('remDate').value = getJalaliToday();
-  if (id === 'modal-check') document.getElementById('chkDueDate').value = getJalaliToday();
-  document.getElementById(id).classList.add('open');
-}
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-function closeBackdrop(ev, id) { if (ev.target.id === id) closeModal(id); }
+      document.getElementById("clearLicBtn").addEventListener("click", () => {
+        localStorage.removeItem(LIC_KEY);
+        refreshLicenseUI();
+        showBanner("لایسنس فعال حذف شد.", "info");
+      });
 
-function saveShopSettings() {
-  db.meta.shopName = document.getElementById('setShopName').value.trim() || 'دستیار و حسابدار VPCDR';
-  db.meta.shopInfo = document.getElementById('setShopInfo').value.trim();
-  persistDB();
-  showToast('مشخصات فروشگاه ذخیره شد.');
-}
+      // بکاپ و بازیابی کامل برنامه
+      function buildAppBackup() {
+        return {
+          app: "VPCDR_MAIN_APP",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          deviceId: getDeviceId(),
+          license: getSavedLicense(),
+          items: getItems(),
+          lastView: currentView
+        };
+      }
 
-function toggleTheme() {
-  db.meta.theme = db.meta.theme === 'dark' ? 'light' : 'dark';
-  persistDB();
-}
+      function applyAppBackup(obj) {
+        if (!obj || typeof obj !== "object") {
+          throw new Error("فایل یا متن بکاپ نامعتبر است.");
+        }
+        if (obj.deviceId && typeof obj.deviceId === "string") {
+          localStorage.setItem(DEV_KEY, obj.deviceId.trim());
+        }
+        if (obj.license && obj.license.raw) {
+          localStorage.setItem(LIC_KEY, JSON.stringify(obj.license));
+        }
+        if (Array.isArray(obj.items)) {
+          setItems(obj.items);
+        }
+        refreshLicenseUI();
+        if (currentView === "records") renderRecords();
+        showBanner("اطلاعات برنامه با موفقیت بازیابی شد.", "ok");
+      }
 
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2300);
-}
+      document.getElementById("dlAppBackupBtn").addEventListener("click", () => {
+        const json = JSON.stringify(buildAppBackup(), null, 2);
+        const blob = new Blob([json], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `vpcdr-app-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        document.getElementById("appBackupText").value = json;
+        showBanner("فایل بکاپ برنامه دانلود شد.", "ok");
+      });
 
-// Boot
-initCalendars();
-renderLicenseUI();
-renderAll();
-</script>
+      document.getElementById("showAppBackupBtn").addEventListener("click", () => {
+        document.getElementById("appBackupText").value = JSON.stringify(buildAppBackup(), null, 2);
+        showBanner("متن بکاپ نمایش داده شد.", "info");
+      });
+
+      document.getElementById("appBackupFile").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(String(ev.target.result || ""));
+            document.getElementById("appBackupText").value = JSON.stringify(parsed, null, 2);
+            applyAppBackup(parsed);
+          } catch (err) {
+            showBanner("خطا در بکاپ: " + (err.message || "نامعتبر"), "err");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file, "utf-8");
+      });
+
+      document.getElementById("restoreAppTextBtn").addEventListener("click", () => {
+        const raw = document.getElementById("appBackupText").value.trim();
+        if (!raw) {
+          showBanner("متن JSON بکاپ را وارد کنید.", "err");
+          return;
+        }
+        try {
+          applyAppBackup(JSON.parse(raw));
+        } catch (err) {
+          showBanner("متن بکاپ معتبر نیست.", "err");
+        }
+      });
+
+      // راه‌اندازی اولیه با حفظ صفحه فعلی و پشته بازگشت هنگام رفرش
+      navStack = loadNavStack();
+      getDeviceId();
+      refreshLicenseUI();
+      const savedView = localStorage.getItem(VIEW_KEY) || "home";
+      navigateTo(savedView === "detail" ? "records" : savedView, false, true);
+    })();
+  </script>
 </body>
 </html>
